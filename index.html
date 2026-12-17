@@ -1,0 +1,3682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Blupix AI — Image, Video & Chat Studio</title>
+  <meta name="description" content="Blupix AI — Mobile-first Soft Neo-Brutalist AI Image, Video & Chat Studio." />
+  <meta name="theme-color" content="#FAF9F6" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Blupix AI" />
+
+  <!-- Custom Neo-Brutalist Blupix AI Inline SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='52' height='52' rx='14' fill='%23334155'/%3E%3Crect x='2' y='2' width='52' height='52' rx='14' fill='%23BAE6FD' stroke='%23334155' stroke-width='4'/%3E%3Cpath d='M17 15h13c5.5 0 9 2.8 9 7.5 0 3.2-1.8 5.6-4.7 6.5 3.6.9 5.7 3.5 5.7 7.2 0 5.1-3.8 8.3-9.8 8.3H17V15zm12.2 11.8c2.6 0 4.2-1.3 4.2-3.5s-1.6-3.4-4.2-3.4h-6.4v6.9h6.4zm.8 12.8c2.9 0 4.6-1.4 4.6-3.8s-1.7-3.8-4.6-3.8h-7.2v7.6h7.2z' fill='%231E293B'/%3E%3Cpath d='M44 10l1.8 4.2L50 16l-4.2 1.8L44 22l-1.8-4.2L38 16l4.2-1.8L44 10z' fill='%23FEF08A' stroke='%23334155' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23BAE6FD'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='%23BAE6FD' stroke='%23334155' stroke-width='10'/%3E%3Cpath d='M52 44h38c16 0 26 8 26 22 0 9-5 16-14 19 10 3 17 10 17 21 0 15-11 24-29 24H52V44zm35 34c8 0 12-4 12-10s-4-10-12-10H69v20h18zm3 38c8 0 13-4 13-11s-5-11-13-11H69v22h21z' fill='%231E293B'/%3E%3Cpath d='M132 32l5 12 12 5-12 5-5 12-5-12-12-5 12-5 5-12z' fill='%23FEF08A' stroke='%23334155' stroke-width='4'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       SOFT NEO-BRUTALIST DESIGN SYSTEM & THEME TOKENS
+       ============================================================ */
+    :root {
+      --bg-app: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F4F6;
+      --border-color: #334155;
+      --shadow-color: #334155;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      /* Soft Pastel Palette */
+      --pastel-sky: #BAE6FD;
+      --pastel-lavender: #DDD6FE;
+      --pastel-mint: #BBF7D0;
+      --pastel-coral: #FECDD3;
+      --pastel-yellow: #FEF08A;
+      --pastel-periwinkle: #C7D2FE;
+      --pastel-peach: #FED7AA;
+
+      /* Neo-Brutalist Geometry */
+      --border-w: 2.5px;
+      --radius-card: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --shadow-card: 4px 4px 0px var(--shadow-color);
+      --shadow-btn: 3px 3px 0px var(--shadow-color);
+      --shadow-press: 1px 1px 0px var(--shadow-color);
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #222738;
+      --bg-surface: #2C3247;
+      --bg-subtle: #353C54;
+      --border-color: #64748B;
+      --shadow-color: #151926;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* CRITICAL: Hidden views & modals must NEVER block clicks */
+    .hidden-view,
+    .hidden-modal,
+    .is-hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Neo-Brutalist Primitives */
+    .nb-card {
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .nb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-btn);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .nb-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-press);
+    }
+
+    .nb-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .nb-btn-icon {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .nb-btn-sky { background: var(--pastel-sky); color: #1E293B; }
+    .nb-btn-lavender { background: var(--pastel-lavender); color: #1E293B; }
+    .nb-btn-mint { background: var(--pastel-mint); color: #1E293B; }
+    .nb-btn-coral { background: var(--pastel-coral); color: #1E293B; }
+    .nb-btn-yellow { background: var(--pastel-yellow); color: #1E293B; }
+    .nb-btn-periwinkle { background: var(--pastel-periwinkle); color: #1E293B; }
+    .nb-btn-peach { background: var(--pastel-peach); color: #1E293B; }
+
+    .nb-input, .nb-textarea, .nb-select {
+      width: 100%;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-btn);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 13px;
+      outline: none;
+    }
+
+    .nb-input:focus, .nb-textarea:focus, .nb-select:focus {
+      background: var(--bg-surface);
+      box-shadow: 4px 4px 0px var(--shadow-color);
+    }
+
+    .nb-textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.45;
+    }
+
+    .nb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      box-shadow: 2px 2px 0px var(--shadow-color);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-ai-pill {
+      background: var(--pastel-sky);
+      color: #1E293B;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    /* Status Pill Row */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid #1E293B;
+      background: var(--pastel-coral);
+    }
+    .status-dot.connected {
+      background: var(--pastel-mint);
+    }
+
+    /* Hero Headline */
+    .hero-headline {
+      margin: 4px 0 2px;
+      font-size: 34px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Quick Prompt Bar */
+    .quick-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-input-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 5px 8px;
+      min-height: 52px;
+    }
+
+    .quick-attach-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .quick-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      min-width: 0;
+    }
+
+    .quick-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .quick-go-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-card);
+      background: var(--pastel-sky);
+      color: #1E293B;
+      border: var(--border-w) solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .quick-go-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-press);
+    }
+
+    .attach-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+      padding: 6px 10px;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .attach-chip img, .attach-chip video {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-color);
+    }
+
+    /* Section Label */
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 4px 0 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Uniform Horizontal Studio Cards List */
+    .studio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-card {
+      width: 100%;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 10px 14px 10px 0;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .studio-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: var(--shadow-press);
+    }
+
+    .studio-accent-strip {
+      width: 10px;
+      height: 100%;
+      border-right: 2px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .studio-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      box-shadow: 2px 2px 0px var(--shadow-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #1E293B;
+    }
+
+    .studio-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .studio-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .studio-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .studio-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+      color: #1E293B;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .studio-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .studio-chevron {
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    /* Studio View Header */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+
+    .studio-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .studio-header-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Studio Body Container */
+    .studio-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Upload Dropzone */
+    .upload-box {
+      border: 2.5px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      min-height: 108px;
+    }
+
+    .upload-box img, .upload-box video {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      object-fit: contain;
+    }
+
+    .upload-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Preset Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      padding: 7px 12px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    .choice-pill.active {
+      background: var(--pastel-sky);
+      color: #1E293B;
+    }
+
+    /* Sliders */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #334155;
+      cursor: pointer;
+    }
+
+    /* Universal Progress Card */
+    .progress-card {
+      padding: 14px;
+      background: var(--pastel-yellow);
+      color: #1E293B;
+      border: var(--border-w) solid var(--border-color);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pastel-sky);
+      border-right: 2px solid var(--border-color);
+      transition: width 0.25s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Result Card */
+    .result-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .done-badge {
+      background: var(--pastel-mint);
+      color: #1E293B;
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    .result-media {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: block;
+      max-height: 420px;
+      object-fit: contain;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* Chat Studio */
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 300px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .chat-bubble {
+      max-width: 88%;
+      padding: 10px 13px;
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 2px 2px 0px var(--shadow-color);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: var(--pastel-sky);
+      color: #1E293B;
+    }
+
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .chat-bubble img {
+      max-width: 180px;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .chat-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Filmstrip */
+    .filmstrip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px;
+    }
+
+    .filmstrip img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    /* Watermark Brush Canvas */
+    .brush-stage {
+      position: relative;
+      width: 100%;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      touch-action: none;
+    }
+
+    .brush-stage canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #wm-mask-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    /* Before / After Comparison Slider */
+    .compare-wrap {
+      position: relative;
+      width: 100%;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .compare-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .compare-after-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      border-left: 1.5px solid #1E293B;
+      border-right: 1.5px solid #1E293B;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--pastel-sky);
+      border: 2.5px solid #1E293B;
+      box-shadow: 2px 2px 0px #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1E293B;
+      pointer-events: none;
+    }
+
+    .compare-label {
+      position: absolute;
+      top: 10px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 2px solid #1E293B;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1E293B;
+      pointer-events: none;
+    }
+    .compare-label.before { left: 10px; }
+    .compare-label.after { right: 10px; }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-item {
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-btn);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-color);
+      display: block;
+    }
+
+    .gallery-meta {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0px var(--shadow-color);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 2000;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: var(--border-w) solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: var(--shadow-btn);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .toast-item.success { background: var(--pastel-mint); color: #1E293B; }
+    .toast-item.error { background: var(--pastel-coral); color: #1E293B; }
+    .toast-item.info { background: var(--pastel-sky); color: #1E293B; }
+
+    /* Responsive Canvas Preview */
+    .preview-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-open-settings" class="nb-btn nb-btn-icon" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <button id="btn-home-logo" class="brand-btn" aria-label="Blupix AI Home">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="var(--shadow-color)"/>
+            <rect x="2" y="2" width="52" height="52" rx="14" fill="#BAE6FD" stroke="#334155" stroke-width="4"/>
+            <path d="M17 15h13c5.5 0 9 2.8 9 7.5 0 3.2-1.8 5.6-4.7 6.5 3.6.9 5.7 3.5 5.7 7.2 0 5.1-3.8 8.3-9.8 8.3H17V15zm12.2 11.8c2.6 0 4.2-1.3 4.2-3.5s-1.6-3.4-4.2-3.4h-6.4v6.9h6.4zm.8 12.8c2.9 0 4.6-1.4 4.6-3.8s-1.7-3.8-4.6-3.8h-7.2v7.6h7.2z" fill="#1E293B"/>
+            <path d="M44 10l1.8 4.2L50 16l-4.2 1.8L44 22l-1.8-4.2L38 16l4.2-1.8L44 10z" fill="#FEF08A" stroke="#334155" stroke-width="2"/>
+          </svg>
+          <span class="brand-wordmark">
+            Blupix <span class="brand-ai-pill">AI</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="top-bar-right">
+        <button id="btn-toggle-theme" class="nb-btn nb-btn-icon" aria-label="Toggle Theme">
+          <svg id="icon-theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-theme-moon" class="is-hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="btn-top-gallery" class="nb-btn nb-btn-icon nb-btn-peach" aria-label="My Creations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 21"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <main id="view-home" class="studio-body">
+      <!-- Status Pill Row -->
+      <div class="status-row">
+        <button id="btn-api-status" class="nb-pill" style="cursor:pointer;">
+          <span id="api-status-dot" class="status-dot"></span>
+          <span id="api-status-text" data-i18n="addApiKey">Add API Key</span>
+        </button>
+        <button id="btn-lang-pill" class="nb-pill" style="cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-pill-text">English</span>
+        </button>
+      </div>
+
+      <!-- Hero Headline -->
+      <h1 class="hero-headline">
+        <span data-i18n="heroLine1">Imagine it.</span><br />
+        <span data-i18n="heroLine2">Create it.</span>
+      </h1>
+
+      <!-- Quick Prompt / Search Bar -->
+      <div class="quick-bar-wrap">
+        <div class="quick-bar">
+          <div class="quick-input-box">
+            <input type="file" id="home-file-input" accept="image/*,video/*" class="is-hidden" />
+            <button id="btn-home-attach" class="quick-attach-btn" aria-label="Attach photo or video">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+              </svg>
+            </button>
+            <input type="text" id="home-quick-input" class="quick-input" data-i18n-placeholder="quickPlaceholder" placeholder="Ask anything or describe an image..." />
+          </div>
+          <button id="btn-home-go" class="quick-go-btn" aria-label="Run AI">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="M20 20l-4.2-4.2"></path>
+              <path d="M10.5 7l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="home-attach-chip" class="attach-chip is-hidden">
+          <img id="home-attach-img" class="is-hidden" alt="Attached preview" />
+          <video id="home-attach-vid" class="is-hidden" muted></video>
+          <span id="home-attach-name"></span>
+          <button id="btn-home-attach-clear" class="nb-btn" style="padding:2px 6px; font-size:11px; box-shadow:none;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Cards List (Exact Order 1 to 7) -->
+      <div class="section-label">
+        <span data-i18n="studiosHeading">AI Studios</span>
+        <span id="home-gallery-count" class="nb-pill" style="font-size:11px;">0</span>
+      </div>
+
+      <div class="studio-list">
+        <!-- 1. Chat with Blupix -->
+        <button class="studio-card" data-open-studio="chat">
+          <div class="studio-accent-strip" style="background: var(--pastel-sky);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-sky);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 9h8M8 13h5"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioChatTitle">Chat with Blupix</span>
+              <span class="studio-tag" style="background: var(--pastel-sky);" data-i18n="tagChat">AI Chat</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioChatSub">General knowledge, writing & photo Q&A</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 2. Character Swap Video -->
+        <button class="studio-card" data-open-studio="charswap">
+          <div class="studio-accent-strip" style="background: var(--pastel-lavender);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-lavender);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="7" r="3"></circle>
+              <circle cx="16" cy="7" r="3"></circle>
+              <path d="M3 19c0-2.8 2.2-5 5-5s5 2.2 5 5"></path>
+              <path d="M13 14.5c.8-.3 1.9-.5 3-.5 2.8 0 5 2.2 5 5"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioCharTitle">Character Swap Video</span>
+              <span class="studio-tag" style="background: var(--pastel-lavender);">15s Max</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioCharSub">Dual character swap into real WebM video</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 3. Text to Image -->
+        <button class="studio-card" data-open-studio="txt2img">
+          <div class="studio-accent-strip" style="background: var(--pastel-mint);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-mint);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M12 7l1.3 3.2L16.5 11.5l-3.2 1.3L12 16l-1.3-3.2L7.5 11.5l3.2-1.3L12 7z"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioT2ITitle">Text to Image</span>
+              <span class="studio-tag" style="background: var(--pastel-mint);" data-i18n="tagImage">Studio</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioT2ISub">Generate & edit photos at exact original size</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 4. Watermark & Text Remover -->
+        <button class="studio-card" data-open-studio="watermark">
+          <div class="studio-accent-strip" style="background: var(--pastel-coral);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-coral);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.2 3c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L12 20"></path>
+              <path d="M8.5 8.5l7 7"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioWmTitle">Watermark & Text Remover</span>
+              <span class="studio-tag" style="background: var(--pastel-coral);" data-i18n="tagClean">Clean</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioWmSub">Auto or brush erase with before/after slider</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 5. Image to Video -->
+        <button class="studio-card" data-open-studio="img2vid">
+          <div class="studio-accent-strip" style="background: var(--pastel-yellow);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-yellow);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="15" height="16" rx="2.5"></rect>
+              <path d="M17 9l5-3v12l-5-3"></path>
+              <path d="M8 9l4 3-4 3V9z" fill="currentColor"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioI2VTitle">Image to Video</span>
+              <span class="studio-tag" style="background: var(--pastel-yellow);" data-i18n="tagMotion">Motion</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioI2VSub">Animate any photo into 3s-15s WebM video</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 6. Video to Video Remix -->
+        <button class="studio-card" data-open-studio="vid2vid">
+          <div class="studio-accent-strip" style="background: var(--pastel-periwinkle);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-periwinkle);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+              <path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioV2VTitle">Video to Video Remix</span>
+              <span class="studio-tag" style="background: var(--pastel-periwinkle);" data-i18n="tagRemix">Remix</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioV2VSub">Live pastel filters, grading & AI frame restyle</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <!-- 7. My Creations (Gallery) -->
+        <button class="studio-card" data-open-studio="gallery">
+          <div class="studio-accent-strip" style="background: var(--pastel-peach);"></div>
+          <div class="studio-icon-box" style="background: var(--pastel-peach);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+          </div>
+          <div class="studio-info">
+            <div class="studio-title-row">
+              <span class="studio-title" data-i18n="studioGalTitle">My Creations</span>
+              <span class="studio-tag" style="background: var(--pastel-peach);" data-i18n="tagGallery">Gallery</span>
+            </div>
+            <span class="studio-subtitle" data-i18n="studioGalSub">Permanent local library of all photos & videos</span>
+          </div>
+          <svg class="studio-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== STUDIO 1: CHAT WITH BLUPIX ==================== -->
+    <section id="view-chat" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioChatTitle">Chat with Blupix</h2>
+        </div>
+        <button id="btn-chat-clear" class="nb-btn nb-btn-coral" style="padding:8px 12px; font-size:12px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          <span data-i18n="clearChat">Clear</span>
+        </button>
+      </div>
+
+      <div id="chat-messages" class="nb-card chat-messages"></div>
+
+      <div id="chat-attach-chip" class="attach-chip is-hidden">
+        <img id="chat-attach-img" alt="Chat attachment" />
+        <span id="chat-attach-name"></span>
+        <button id="btn-chat-attach-clear" class="nb-btn" style="padding:2px 6px; font-size:11px; box-shadow:none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-composer">
+        <input type="file" id="chat-file-input" accept="image/*" class="is-hidden" />
+        <button id="btn-chat-attach" class="nb-btn nb-btn-icon" aria-label="Attach Photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+          </svg>
+        </button>
+        <input type="text" id="chat-input" class="nb-input" data-i18n-placeholder="chatPlaceholder" placeholder="Ask Blupix anything..." />
+        <button id="btn-chat-send" class="nb-btn nb-btn-sky nb-btn-icon" aria-label="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 2: CHARACTER SWAP VIDEO ==================== -->
+    <section id="view-charswap" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioCharTitle">Character Swap Video</h2>
+        </div>
+        <span class="nb-pill" style="background:var(--pastel-lavender); color:#1E293B;">Max 15s</span>
+      </div>
+
+      <div class="nb-card panel">
+        <div class="field-label">
+          <span data-i18n="charRefsLabel">1. Upload Character References</span>
+        </div>
+        <div class="upload-grid-2">
+          <label class="upload-box" id="box-char1">
+            <input type="file" id="char1-input" accept="image/*" class="is-hidden" />
+            <img id="char1-preview" class="is-hidden" alt="Character 1" />
+            <svg id="char1-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span style="font-size:12px; font-weight:700;" data-i18n="char1Label">Character 1</span>
+          </label>
+          <label class="upload-box" id="box-char2">
+            <input type="file" id="char2-input" accept="image/*" class="is-hidden" />
+            <img id="char2-preview" class="is-hidden" alt="Character 2" />
+            <svg id="char2-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span style="font-size:12px; font-weight:700;" data-i18n="char2Label">Character 2</span>
+          </label>
+        </div>
+
+        <div class="field-label">
+          <span data-i18n="refVideoLabel">2. Upload Reference Video</span>
+          <span id="char-video-meta" style="font-size:11px; color:var(--text-muted);"></span>
+        </div>
+        <label class="upload-box" id="box-char-video">
+          <input type="file" id="char-video-input" accept="video/*" class="is-hidden" />
+          <video id="char-video-preview" class="is-hidden" controls playsinline></video>
+          <svg id="char-video-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="15" height="16" rx="2"/><path d="M17 9l5-3v12l-5-3"/></svg>
+          <span style="font-size:12px; font-weight:700;" data-i18n="tapUploadVideo">Tap to upload reference video</span>
+        </label>
+
+        <!-- Trim controls (shown only if video > 15s) -->
+        <div id="char-trim-controls" class="is-hidden" style="display:flex; flex-direction:column; gap:10px; padding:10px; background:var(--bg-subtle); border:2px solid var(--border-color); border-radius:12px;">
+          <div class="slider-row">
+            <div class="field-label">
+              <span data-i18n="startTime">Start Time</span>
+              <span id="char-start-val">0.0s</span>
+            </div>
+            <input type="range" id="char-start-slider" min="0" max="0" step="0.5" value="0" />
+          </div>
+          <div class="slider-row">
+            <div class="field-label">
+              <span data-i18n="clipDuration">Clip Duration (Max 15s)</span>
+              <span id="char-dur-val">15.0s</span>
+            </div>
+            <input type="range" id="char-dur-slider" min="2" max="15" step="0.5" value="15" />
+          </div>
+        </div>
+
+        <div class="field-label">
+          <span data-i18n="smoothnessLabel">3. Smoothness Quality</span>
+        </div>
+        <div class="pill-group" id="char-smoothness-group">
+          <button type="button" class="choice-pill active" data-fps="0.5">Fast (1f / 2s)</button>
+          <button type="button" class="choice-pill" data-fps="1">Balanced (1 fps)</button>
+          <button type="button" class="choice-pill" data-fps="1.5">Smooth (1.5 fps)</button>
+        </div>
+
+        <div class="field-label">
+          <span data-i18n="swapPromptLabel">4. Character Replacement Prompt</span>
+          <button type="button" id="btn-copy-char-prompt" class="nb-btn" style="padding:4px 9px; font-size:11px;">
+            <span data-i18n="copy">Copy</span>
+          </button>
+        </div>
+        <textarea id="char-prompt-input" class="nb-textarea" rows="6"></textarea>
+
+        <div style="display:flex; gap:8px;">
+          <button id="btn-char-generate" class="nb-btn nb-btn-lavender" style="flex:1; padding:13px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+            <span data-i18n="generateSwapVideo">Generate Swapped Video</span>
+          </button>
+          <button id="btn-char-cancel" class="nb-btn nb-btn-coral is-hidden" style="padding:13px;">
+            <span data-i18n="cancel">Cancel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress + Filmstrip -->
+      <div id="char-progress-wrap" class="is-hidden"></div>
+      <div id="char-filmstrip-card" class="nb-card panel is-hidden">
+        <div class="field-label"><span data-i18n="liveFilmstrip">Live Generated Frames</span></div>
+        <div id="char-filmstrip" class="filmstrip"></div>
+      </div>
+
+      <!-- Result -->
+      <div id="char-result-card" class="nb-card result-card is-hidden">
+        <div class="result-head">
+          <span class="font-display" style="font-weight:700;" data-i18n="resultTitle">Result</span>
+          <span id="char-done-badge" class="done-badge"></span>
+        </div>
+        <video id="char-result-video" class="result-media" controls playsinline></video>
+        <div class="action-row">
+          <button id="btn-char-save" class="nb-btn nb-btn-mint"><span data-i18n="save">Save</span></button>
+          <button id="btn-char-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+          <button id="btn-char-share" class="nb-btn nb-btn-yellow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 3: TEXT TO IMAGE ==================== -->
+    <section id="view-txt2img" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioT2ITitle">Text to Image</h2>
+        </div>
+      </div>
+
+      <div class="nb-card panel">
+        <div class="field-label">
+          <span data-i18n="optionalRefPhoto">Optional Reference Photo</span>
+          <span id="t2i-orig-size" style="font-size:11px; color:var(--text-muted);"></span>
+        </div>
+        <label class="upload-box" id="box-t2i-ref">
+          <input type="file" id="t2i-ref-input" accept="image/*" class="is-hidden" />
+          <img id="t2i-ref-preview" class="is-hidden" alt="Reference" />
+          <svg id="t2i-ref-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span style="font-size:12px; font-weight:700;" data-i18n="tapUploadOptional">Tap to upload photo (exact size locked)</span>
+        </label>
+        <button id="btn-t2i-clear-ref" class="nb-btn nb-btn-coral is-hidden" style="align-self:flex-start; padding:6px 10px; font-size:12px;">
+          <span data-i18n="removePhoto">Remove Photo</span>
+        </button>
+
+        <div class="field-label"><span data-i18n="promptLabel">Prompt</span></div>
+        <textarea id="t2i-prompt" class="nb-textarea" rows="3" data-i18n-placeholder="t2iPlaceholder" placeholder="Describe the image you want to create or edit..."></textarea>
+
+        <div class="field-label"><span data-i18n="artStyle">Art Style</span></div>
+        <div class="pill-group" id="t2i-style-group">
+          <button type="button" class="choice-pill active" data-style="Natural">Natural</button>
+          <button type="button" class="choice-pill" data-style="Realistic">Realistic</button>
+          <button type="button" class="choice-pill" data-style="Pastel Anime">Pastel Anime</button>
+          <button type="button" class="choice-pill" data-style="3D Clay">3D Clay</button>
+          <button type="button" class="choice-pill" data-style="Cinematic">Cinematic</button>
+        </div>
+
+        <div class="field-label"><span data-i18n="aspectRatio">Aspect Ratio</span></div>
+        <div class="pill-group" id="t2i-ratio-group">
+          <button type="button" class="choice-pill active" data-ratio="original">Original (Same Size)</button>
+          <button type="button" class="choice-pill" data-ratio="1:1">1:1</button>
+          <button type="button" class="choice-pill" data-ratio="16:9">16:9</button>
+          <button type="button" class="choice-pill" data-ratio="9:16">9:16</button>
+        </div>
+
+        <button id="btn-t2i-generate" class="nb-btn nb-btn-mint" style="padding:13px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/></svg>
+          <span data-i18n="generateImage">Generate Image</span>
+        </button>
+      </div>
+
+      <div id="t2i-progress-wrap" class="is-hidden"></div>
+
+      <div id="t2i-result-card" class="nb-card result-card is-hidden">
+        <div class="result-head">
+          <span class="font-display" style="font-weight:700;" id="t2i-result-dims">Result</span>
+          <span id="t2i-done-badge" class="done-badge"></span>
+        </div>
+        <img id="t2i-result-img" class="result-media" alt="Generated AI Image" />
+        <div class="action-row">
+          <button id="btn-t2i-save" class="nb-btn nb-btn-mint"><span data-i18n="save">Save</span></button>
+          <button id="btn-t2i-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+          <button id="btn-t2i-share" class="nb-btn nb-btn-yellow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 4: WATERMARK & TEXT REMOVER ==================== -->
+    <section id="view-watermark" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioWmTitle">Watermark & Text Remover</h2>
+        </div>
+      </div>
+
+      <div class="nb-card panel">
+        <div class="field-label">
+          <span data-i18n="uploadPhotoClean">Upload Photo to Clean</span>
+          <span id="wm-orig-size" style="font-size:11px; color:var(--text-muted);"></span>
+        </div>
+        <label class="upload-box" id="box-wm-upload">
+          <input type="file" id="wm-file-input" accept="image/*" class="is-hidden" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span style="font-size:12px; font-weight:700;" data-i18n="tapUploadPhoto">Tap to upload photo</span>
+        </label>
+
+        <div class="field-label"><span data-i18n="removalMode">Removal Mode</span></div>
+        <div class="pill-group" id="wm-mode-group">
+          <button type="button" class="choice-pill active" data-mode="auto" data-i18n="autoRemoveAll">Auto Remove All</button>
+          <button type="button" class="choice-pill" data-mode="brush" data-i18n="brushHighlight">Brush / Highlight Area</button>
+        </div>
+
+        <!-- Brush Editor -->
+        <div id="wm-editor-wrap" class="is-hidden" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="brush-stage">
+            <canvas id="wm-base-canvas"></canvas>
+            <canvas id="wm-mask-canvas"></canvas>
+          </div>
+          <div id="wm-brush-tools" class="is-hidden" style="display:flex; flex-direction:column; gap:8px;">
+            <div class="slider-row">
+              <div class="field-label">
+                <span data-i18n="brushSize">Brush Size</span>
+                <span id="wm-brush-val">28px</span>
+              </div>
+              <input type="range" id="wm-brush-slider" min="8" max="72" value="28" />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="btn-wm-undo" class="nb-btn" style="flex:1;"><span data-i18n="undoStroke">Undo Stroke</span></button>
+              <button type="button" id="btn-wm-clear-brush" class="nb-btn nb-btn-coral" style="flex:1;"><span data-i18n="clearBrush">Clear Brush</span></button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-wm-clean" class="nb-btn nb-btn-coral" style="padding:13px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.2 3c.8-.8 2-.8 2.8 0l5 5c.8.8.8 2 0 2.8L12 20"/></svg>
+          <span data-i18n="removeWatermarkBtn">Remove Watermark & Text</span>
+        </button>
+      </div>
+
+      <div id="wm-progress-wrap" class="is-hidden"></div>
+
+      <div id="wm-result-card" class="nb-card result-card is-hidden">
+        <div class="result-head">
+          <span class="font-display" style="font-weight:700;" data-i18n="beforeAfter">Before / After</span>
+          <span id="wm-done-badge" class="done-badge"></span>
+        </div>
+
+        <div id="wm-compare" class="compare-wrap">
+          <img id="wm-before-img" alt="Before" />
+          <div id="wm-after-layer" class="compare-after-layer">
+            <img id="wm-after-img" alt="After" />
+          </div>
+          <div id="wm-compare-divider" class="compare-divider"></div>
+          <div id="wm-compare-handle" class="compare-handle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          </div>
+          <span class="compare-label before">BEFORE</span>
+          <span class="compare-label after">AFTER</span>
+        </div>
+
+        <button id="btn-wm-clean-again" class="nb-btn nb-btn-lavender">
+          <span data-i18n="cleanAgain">Clean Again (Second Pass)</span>
+        </button>
+
+        <div class="action-row">
+          <button id="btn-wm-save" class="nb-btn nb-btn-mint"><span data-i18n="save">Save</span></button>
+          <button id="btn-wm-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+          <button id="btn-wm-share" class="nb-btn nb-btn-yellow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 5: IMAGE TO VIDEO ==================== -->
+    <section id="view-img2vid" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioI2VTitle">Image to Video</h2>
+        </div>
+      </div>
+
+      <div class="nb-card panel">
+        <label class="upload-box" id="box-i2v-upload">
+          <input type="file" id="i2v-file-input" accept="image/*" class="is-hidden" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span style="font-size:12px; font-weight:700;" data-i18n="tapUploadPhoto">Tap to upload photo</span>
+        </label>
+
+        <canvas id="i2v-preview-canvas" class="preview-canvas is-hidden"></canvas>
+
+        <div class="field-label"><span data-i18n="motionStyle">Motion Style</span></div>
+        <div class="pill-group" id="i2v-motion-group">
+          <button type="button" class="choice-pill active" data-motion="zoom">Smooth Zoom</button>
+          <button type="button" class="choice-pill" data-motion="pan">Slow Pan</button>
+          <button type="button" class="choice-pill" data-motion="orbit">Orbit 3D</button>
+          <button type="button" class="choice-pill" data-motion="drift">AI Drift</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="field-label">
+            <span data-i18n="durationLabel">Duration</span>
+            <span id="i2v-dur-val">5s</span>
+          </div>
+          <input type="range" id="i2v-dur-slider" min="3" max="15" step="1" value="5" />
+        </div>
+
+        <button id="btn-i2v-export" class="nb-btn nb-btn-yellow" style="padding:13px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="exportWebm">Export WebM Video</span>
+        </button>
+      </div>
+
+      <div id="i2v-progress-wrap" class="is-hidden"></div>
+
+      <div id="i2v-result-card" class="nb-card result-card is-hidden">
+        <div class="result-head">
+          <span class="font-display" style="font-weight:700;" data-i18n="resultTitle">Result</span>
+          <span id="i2v-done-badge" class="done-badge"></span>
+        </div>
+        <video id="i2v-result-video" class="result-media" controls playsinline></video>
+        <div class="action-row">
+          <button id="btn-i2v-save" class="nb-btn nb-btn-mint"><span data-i18n="save">Save</span></button>
+          <button id="btn-i2v-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+          <button id="btn-i2v-share" class="nb-btn nb-btn-yellow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 6: VIDEO TO VIDEO REMIX ==================== -->
+    <section id="view-vid2vid" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioV2VTitle">Video to Video Remix</h2>
+        </div>
+      </div>
+
+      <div class="nb-card panel">
+        <label class="upload-box" id="box-v2v-upload">
+          <input type="file" id="v2v-file-input" accept="video/*" class="is-hidden" />
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M7 4v16M17 4v16"/></svg>
+          <span style="font-size:12px; font-weight:700;" data-i18n="tapUploadVideo">Tap to upload video</span>
+        </label>
+
+        <video id="v2v-source-video" class="is-hidden" playsinline loop muted></video>
+        <canvas id="v2v-preview-canvas" class="preview-canvas is-hidden"></canvas>
+
+        <div class="field-label"><span data-i18n="filterPresets">Filter Presets</span></div>
+        <div class="pill-group" id="v2v-preset-group">
+          <button type="button" class="choice-pill active" data-preset="original">Original</button>
+          <button type="button" class="choice-pill" data-preset="anime">Pastel Anime</button>
+          <button type="button" class="choice-pill" data-preset="vintage">Vintage Film</button>
+          <button type="button" class="choice-pill" data-preset="blue">Soft Blue Glow</button>
+          <button type="button" class="choice-pill" data-preset="sketch">Dreamy Sketch</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="field-label"><span>Brightness</span><span id="v2v-bright-val">100%</span></div>
+          <input type="range" id="v2v-bright" min="50" max="160" value="100" />
+        </div>
+        <div class="slider-row">
+          <div class="field-label"><span>Contrast</span><span id="v2v-contrast-val">100%</span></div>
+          <input type="range" id="v2v-contrast" min="50" max="170" value="100" />
+        </div>
+        <div class="slider-row">
+          <div class="field-label"><span>Saturation</span><span id="v2v-sat-val">100%</span></div>
+          <input type="range" id="v2v-sat" min="0" max="200" value="100" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button id="btn-v2v-export" class="nb-btn nb-btn-periwinkle" style="padding:12px 8px;">
+            <span data-i18n="exportRemix">Export Remixed WebM</span>
+          </button>
+          <button id="btn-v2v-restyle" class="nb-btn nb-btn-sky" style="padding:12px 8px;">
+            <span data-i18n="restyleFrame">AI Restyle Frame</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="v2v-progress-wrap" class="is-hidden"></div>
+
+      <div id="v2v-result-card" class="nb-card result-card is-hidden">
+        <div class="result-head">
+          <span class="font-display" style="font-weight:700;" data-i18n="resultTitle">Result</span>
+          <span id="v2v-done-badge" class="done-badge"></span>
+        </div>
+        <video id="v2v-result-video" class="result-media is-hidden" controls playsinline></video>
+        <img id="v2v-result-img" class="result-media is-hidden" alt="AI Restyled Frame" />
+        <div class="action-row">
+          <button id="btn-v2v-save" class="nb-btn nb-btn-mint"><span data-i18n="save">Save</span></button>
+          <button id="btn-v2v-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+          <button id="btn-v2v-share" class="nb-btn nb-btn-yellow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO 7: MY CREATIONS (GALLERY) ==================== -->
+    <section id="view-gallery" class="studio-body hidden-view">
+      <div class="nb-card studio-header">
+        <div class="studio-header-left">
+          <button class="nb-btn nb-btn-icon btn-back-home" aria-label="Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 class="studio-header-title" data-i18n="studioGalTitle">My Creations</h2>
+        </div>
+        <label class="nb-btn nb-btn-peach" style="padding:8px 12px; font-size:12px;">
+          <input type="file" id="gallery-upload-input" accept="image/*,video/*" class="is-hidden" />
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="uploadBtn">Upload</span>
+        </label>
+      </div>
+
+      <div class="pill-group" id="gallery-filter-group">
+        <button type="button" class="choice-pill active" data-cat="all" data-i18n="catAll">All</button>
+        <button type="button" class="choice-pill" data-cat="ai_image" data-i18n="catAiImg">AI Images</button>
+        <button type="button" class="choice-pill" data-cat="my_photo" data-i18n="catMyPhoto">My Photos</button>
+        <button type="button" class="choice-pill" data-cat="cleaned" data-i18n="catCleaned">Cleaned</button>
+        <button type="button" class="choice-pill" data-cat="video" data-i18n="catVideos">Videos</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div id="gallery-empty" class="nb-card panel is-hidden" style="text-align:center; padding:28px 16px;">
+        <span style="font-weight:700; color:var(--text-muted);" data-i18n="galleryEmpty">No saved creations yet. Generate or upload to build your library.</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="6" width="52" height="52" rx="14" fill="var(--shadow-color)"/>
+            <rect x="2" y="2" width="52" height="52" rx="14" fill="#BAE6FD" stroke="#334155" stroke-width="4"/>
+            <path d="M17 15h13c5.5 0 9 2.8 9 7.5 0 3.2-1.8 5.6-4.7 6.5 3.6.9 5.7 3.5 5.7 7.2 0 5.1-3.8 8.3-9.8 8.3H17V15zm12.2 11.8c2.6 0 4.2-1.3 4.2-3.5s-1.6-3.4-4.2-3.4h-6.4v6.9h6.4zm.8 12.8c2.9 0 4.6-1.4 4.6-3.8s-1.7-3.8-4.6-3.8h-7.2v7.6h7.2z" fill="#1E293B"/>
+          </svg>
+          <h3 style="margin:0; font-size:18px;" data-i18n="settingsTitle">Settings</h3>
+        </div>
+        <button id="btn-close-settings" class="nb-btn nb-btn-icon" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Gemini API Key -->
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label class="field-label" for="settings-api-key" data-i18n="apiKeyLabel">Gemini API Key</label>
+        <input type="password" id="settings-api-key" class="nb-input" placeholder="AIza..." autocomplete="off" />
+        <button id="btn-save-api-key" class="nb-btn nb-btn-mint" style="align-self:flex-start;">
+          <span data-i18n="saveApiKey">Save API Key</span>
+        </button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <span class="field-label" data-i18n="appearanceLabel">Appearance</span>
+        <div class="pill-group">
+          <button type="button" id="btn-set-light" class="choice-pill">Light Pastel</button>
+          <button type="button" id="btn-set-dark" class="choice-pill">Soft Dark</button>
+        </div>
+      </div>
+
+      <!-- 3-Language Switcher -->
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <span class="field-label" data-i18n="languageLabel">App Language</span>
+        <div class="pill-group" id="settings-lang-group">
+          <button type="button" class="choice-pill" data-lang="en">English</button>
+          <button type="button" class="choice-pill" data-lang="hinglish">Hinglish</button>
+          <button type="button" class="choice-pill" data-lang="gu">ગુજરાતી</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GALLERY PREVIEW MODAL ==================== -->
+  <div id="modal-gallery" class="modal-backdrop hidden-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-gal-title" class="font-display" style="font-weight:700;">Preview</span>
+        <button id="btn-close-gal-modal" class="nb-btn nb-btn-icon" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img id="modal-gal-img" class="result-media is-hidden" alt="Gallery item" />
+      <video id="modal-gal-vid" class="result-media is-hidden" controls playsinline></video>
+
+      <div id="modal-gal-quick-send" class="pill-group is-hidden">
+        <button id="btn-gal-to-t2i" class="nb-btn nb-btn-mint" style="font-size:12px; padding:7px 10px;" data-i18n="sendToT2I">Edit in Text-to-Image</button>
+        <button id="btn-gal-to-wm" class="nb-btn nb-btn-coral" style="font-size:12px; padding:7px 10px;" data-i18n="sendToWm">Remove Watermark</button>
+        <button id="btn-gal-to-i2v" class="nb-btn nb-btn-yellow" style="font-size:12px; padding:7px 10px;" data-i18n="sendToI2V">Animate Video</button>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-gal-download" class="nb-btn nb-btn-sky"><span data-i18n="download">Download</span></button>
+        <button id="btn-gal-share" class="nb-btn nb-btn-yellow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+          <span data-i18n="share">Share</span>
+        </button>
+        <button id="btn-gal-delete" class="nb-btn nb-btn-coral"><span data-i18n="delete">Delete</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script>
+    /* ============================================================
+       BLUPIX AI — COMPLETE APPLICATION LOGIC
+       ============================================================ */
+    const DEFAULT_CHAR_SWAP_PROMPT = `Recreate the uploaded reference video as accurately as possible, keeping it EXACTLY THE SAME as the original video in every possible aspect. The ONLY change should be replacing the TWO original main characters with the TWO newly uploaded character reference images.
+Replace the first character with the first uploaded image and the second character with the second uploaded image. Preserve their exact facial identity, facial features, hairstyle, skin tone, clothing, and appearance.
+*STRICTLY FOLLOW THE ORIGINAL REFERENCE VIDEO:*
+- Same background and environment.
+- Same scenes and locations.
+- Same camera angles, camera movements, and framing.
+- Same character positions and distances.
+- Same actions, movements, gestures, and expressions.
+- Same interactions between both characters.
+- Same dialogue, audio, and lip-sync, wherever applicable.
+- Same scene transitions, timing, and sequence.
+- Same lighting, shadows, visual effects, and overall atmosphere. Do not create a new interpretation or make any creative changes. Do not add, remove, or modify any scene or action. Do not change the story or camera composition.
+Both replacement characters must perform EXACTLY the same actions as the corresponding original characters, at the same time and in the same way.
+Maintain perfect character consistency throughout the entire video. No face swapping between characters, no identity mixing, and no changes to their original appearance.
+*FINAL INSTRUCTION:* The generated video must look like the EXACT SAME reference video as if the original two characters were simply replaced by the two uploaded characters.
+Everything else must remain unchanged.`;
+
+    /* ---------------- 3-LANGUAGE DICTIONARY (ZERO EMOJIS) ---------------- */
+    const I18N = {
+      en: {
+        langName: 'English',
+        addApiKey: 'Add API Key',
+        apiConnected: 'API Connected',
+        heroLine1: 'Imagine it.',
+        heroLine2: 'Create it.',
+        quickPlaceholder: 'Ask anything or describe an image...',
+        studiosHeading: 'AI Studios',
+        studioChatTitle: 'Chat with Blupix',
+        studioChatSub: 'General knowledge, writing & photo Q&A',
+        studioCharTitle: 'Character Swap Video',
+        studioCharSub: 'Dual character swap into real WebM video',
+        studioT2ITitle: 'Text to Image',
+        studioT2ISub: 'Generate & edit photos at exact original size',
+        studioWmTitle: 'Watermark & Text Remover',
+        studioWmSub: 'Auto or brush erase with before/after slider',
+        studioI2VTitle: 'Image to Video',
+        studioI2VSub: 'Animate any photo into 3s-15s WebM video',
+        studioV2VTitle: 'Video to Video Remix',
+        studioV2VSub: 'Live pastel filters, grading & AI frame restyle',
+        studioGalTitle: 'My Creations',
+        studioGalSub: 'Permanent local library of all photos & videos',
+        tagChat: 'AI Chat',
+        tagImage: 'Studio',
+        tagClean: 'Clean',
+        tagMotion: 'Motion',
+        tagRemix: 'Remix',
+        tagGallery: 'Gallery',
+        clearChat: 'Clear',
+        chatPlaceholder: 'Ask Blupix anything...',
+        charRefsLabel: '1. Upload Character References',
+        char1Label: 'Character 1',
+        char2Label: 'Character 2',
+        refVideoLabel: '2. Upload Reference Video',
+        tapUploadVideo: 'Tap to upload video',
+        startTime: 'Start Time',
+        clipDuration: 'Clip Duration (Max 15s)',
+        smoothnessLabel: '3. Smoothness Quality',
+        swapPromptLabel: '4. Character Replacement Prompt',
+        copy: 'Copy',
+        generateSwapVideo: 'Generate Swapped Video',
+        cancel: 'Cancel',
+        liveFilmstrip: 'Live Generated Frames',
+        resultTitle: 'Result',
+        save: 'Save',
+        download: 'Download',
+        share: 'Share',
+        delete: 'Delete',
+        optionalRefPhoto: 'Optional Reference Photo',
+        tapUploadOptional: 'Tap to upload photo (exact size locked)',
+        removePhoto: 'Remove Photo',
+        promptLabel: 'Prompt',
+        t2iPlaceholder: 'Describe the image you want to create or edit...',
+        artStyle: 'Art Style',
+        aspectRatio: 'Aspect Ratio',
+        generateImage: 'Generate Image',
+        uploadPhotoClean: 'Upload Photo to Clean',
+        tapUploadPhoto: 'Tap to upload photo',
+        removalMode: 'Removal Mode',
+        autoRemoveAll: 'Auto Remove All',
+        brushHighlight: 'Brush / Highlight Area',
+        brushSize: 'Brush Size',
+        undoStroke: 'Undo Stroke',
+        clearBrush: 'Clear Brush',
+        removeWatermarkBtn: 'Remove Watermark & Text',
+        beforeAfter: 'Before / After',
+        cleanAgain: 'Clean Again (Second Pass)',
+        motionStyle: 'Motion Style',
+        durationLabel: 'Duration',
+        exportWebm: 'Export WebM Video',
+        filterPresets: 'Filter Presets',
+        exportRemix: 'Export Remixed WebM',
+        restyleFrame: 'AI Restyle Frame',
+        uploadBtn: 'Upload',
+        catAll: 'All',
+        catAiImg: 'AI Images',
+        catMyPhoto: 'My Photos',
+        catCleaned: 'Cleaned',
+        catVideos: 'Videos',
+        galleryEmpty: 'No saved creations yet. Generate or upload to build your library.',
+        settingsTitle: 'Settings',
+        apiKeyLabel: 'Gemini API Key',
+        saveApiKey: 'Save API Key',
+        appearanceLabel: 'Appearance',
+        languageLabel: 'App Language',
+        sendToT2I: 'Edit in Text-to-Image',
+        sendToWm: 'Remove Watermark',
+        sendToI2V: 'Animate Video'
+      },
+      hinglish: {
+        langName: 'Hinglish',
+        addApiKey: 'API Key Dalein',
+        apiConnected: 'API Connected',
+        heroLine1: 'Socho.',
+        heroLine2: 'Banao.',
+        quickPlaceholder: 'Kuch bhi puchho ya image describe karo...',
+        studiosHeading: 'AI Studios',
+        studioChatTitle: 'Blupix se Chat',
+        studioChatSub: 'General knowledge, writing aur photo Q&A',
+        studioCharTitle: 'Character Swap Video',
+        studioCharSub: '2 characters ko real WebM video mein badlein',
+        studioT2ITitle: 'Text to Image',
+        studioT2ISub: 'Original size mein AI photo banayein aur edit karein',
+        studioWmTitle: 'Watermark & Text Remover',
+        studioWmSub: 'Auto ya brush se watermark hatayein',
+        studioI2VTitle: 'Image to Video',
+        studioI2VSub: 'Photo ko 3s-15s WebM video mein animate karein',
+        studioV2VTitle: 'Video to Video Remix',
+        studioV2VSub: 'Live pastel filters aur AI frame restyle',
+        studioGalTitle: 'Meri Creations',
+        studioGalSub: 'Sabhi photos aur videos ki permanent gallery',
+        tagChat: 'AI Chat',
+        tagImage: 'Studio',
+        tagClean: 'Clean',
+        tagMotion: 'Motion',
+        tagRemix: 'Remix',
+        tagGallery: 'Gallery',
+        clearChat: 'Clear',
+        chatPlaceholder: 'Blupix se kuch bhi puchho...',
+        charRefsLabel: '1. Character Photos Upload Karein',
+        char1Label: 'Character 1',
+        char2Label: 'Character 2',
+        refVideoLabel: '2. Reference Video Upload Karein',
+        tapUploadVideo: 'Video upload karne ke liye tap karein',
+        startTime: 'Start Time',
+        clipDuration: 'Clip Duration (Max 15s)',
+        smoothnessLabel: '3. Smoothness Quality',
+        swapPromptLabel: '4. Character Replacement Prompt',
+        copy: 'Copy',
+        generateSwapVideo: 'Swapped Video Banayein',
+        cancel: 'Cancel',
+        liveFilmstrip: 'Live Generated Frames',
+        resultTitle: 'Result',
+        save: 'Save',
+        download: 'Download',
+        share: 'Share',
+        delete: 'Delete',
+        optionalRefPhoto: 'Optional Reference Photo',
+        tapUploadOptional: 'Photo upload karein (exact size locked)',
+        removePhoto: 'Photo Hatayein',
+        promptLabel: 'Prompt',
+        t2iPlaceholder: 'Aap kaisi image banana ya edit karna chahte hain...',
+        artStyle: 'Art Style',
+        aspectRatio: 'Aspect Ratio',
+        generateImage: 'Image Banayein',
+        uploadPhotoClean: 'Clean karne ke liye Photo Upload karein',
+        tapUploadPhoto: 'Photo upload karne ke liye tap karein',
+        removalMode: 'Removal Mode',
+        autoRemoveAll: 'Auto Remove All',
+        brushHighlight: 'Brush / Highlight Area',
+        brushSize: 'Brush Size',
+        undoStroke: 'Undo Stroke',
+        clearBrush: 'Clear Brush',
+        removeWatermarkBtn: 'Watermark & Text Hatayein',
+        beforeAfter: 'Pehle / Baad',
+        cleanAgain: 'Dobara Clean Karein',
+        motionStyle: 'Motion Style',
+        durationLabel: 'Duration',
+        exportWebm: 'WebM Video Export Karein',
+        filterPresets: 'Filter Presets',
+        exportRemix: 'Remixed WebM Export',
+        restyleFrame: 'AI Restyle Frame',
+        uploadBtn: 'Upload',
+        catAll: 'Sabhi',
+        catAiImg: 'AI Images',
+        catMyPhoto: 'Mere Photos',
+        catCleaned: 'Cleaned',
+        catVideos: 'Videos',
+        galleryEmpty: 'Abhi koi creation save nahi hai. Naya banayein ya upload karein.',
+        settingsTitle: 'Settings',
+        apiKeyLabel: 'Gemini API Key',
+        saveApiKey: 'API Key Save Karein',
+        appearanceLabel: 'Theme',
+        languageLabel: 'App Bhasha',
+        sendToT2I: 'Text-to-Image mein Edit',
+        sendToWm: 'Watermark Hatayein',
+        sendToI2V: 'Video Animate Karein'
+      },
+      gu: {
+        langName: 'ગુજરાતી',
+        addApiKey: 'API કી ઉમેરો',
+        apiConnected: 'API કનેક્ટેડ',
+        heroLine1: 'કલ્પના કરો.',
+        heroLine2: 'સર્જન કરો.',
+        quickPlaceholder: 'કંઈપણ પૂછો અથવા ઈમેજ વર્ણવો...',
+        studiosHeading: 'AI સ્ટુડિયો',
+        studioChatTitle: 'Blupix સાથે ચેટ',
+        studioChatSub: 'સામાન્ય જ્ઞાન, લેખન અને ફોટો પ્રશ્નો',
+        studioCharTitle: 'કેરેક્ટર સ્વેપ વિડિયો',
+        studioCharSub: 'બે પાત્રો બદલીને અસલી WebM વિડિયો બનાવો',
+        studioT2ITitle: 'ટેક્સ્ટ થી ઈમેજ',
+        studioT2ISub: 'મૂળ સાઈઝમાં AI ફોટો બનાવો અને એડિટ કરો',
+        studioWmTitle: 'વોટરમાર્ક અને ટેક્સ્ટ રિમૂવર',
+        studioWmSub: 'ઓટો અથવા બ્રશથી વોટરમાર્ક દૂર કરો',
+        studioI2VTitle: 'ઈમેજ થી વિડિયો',
+        studioI2VSub: 'ફોટાને 3s-15s WebM વિડિયોમાં ફેરવો',
+        studioV2VTitle: 'વિડિયો થી વિડિયો રિમિક્સ',
+        studioV2VSub: 'લાઈવ પેસ્ટલ ફિલ્ટર્સ અને AI ફ્રેમ રિસ્ટાઈલ',
+        studioGalTitle: 'મારા સર્જનો',
+        studioGalSub: 'બધા ફોટા અને વિડિયોની કાયમી ગેલેરી',
+        tagChat: 'AI ચેટ',
+        tagImage: 'સ્ટુડિયો',
+        tagClean: 'ક્લીન',
+        tagMotion: 'મોશન',
+        tagRemix: 'રિમિક્સ',
+        tagGallery: 'ગેલેરી',
+        clearChat: 'સાફ કરો',
+        chatPlaceholder: 'Blupix ને કંઈપણ પૂછો...',
+        charRefsLabel: '1. પાત્રના ફોટા અપલોડ કરો',
+        char1Label: 'પાત્ર 1',
+        char2Label: 'પાત્ર 2',
+        refVideoLabel: '2. રેફરન્સ વિડિયો અપલોડ કરો',
+        tapUploadVideo: 'વિડિયો અપલોડ કરવા ટેપ કરો',
+        startTime: 'શરૂઆતનો સમય',
+        clipDuration: 'ક્લિપ અવધિ (મહત્તમ 15s)',
+        smoothnessLabel: '3. સ્મૂધનેસ ગુણવત્તા',
+        swapPromptLabel: '4. કેરેક્ટર રિપ્લેસમેન્ટ પ્રોમ્પ્ટ',
+        copy: 'કોપી',
+        generateSwapVideo: 'સ્વેપ વિડિયો બનાવો',
+        cancel: 'રદ કરો',
+        liveFilmstrip: 'લાઈવ જનરેટેડ ફ્રેમ્સ',
+        resultTitle: 'પરિણામ',
+        save: 'સેવ',
+        download: 'ડાઉનલોડ',
+        share: 'શેર',
+        delete: 'ડિલીટ',
+        optionalRefPhoto: 'વૈકલ્પિક રેફરન્સ ફોટો',
+        tapUploadOptional: 'ફોટો અપલોડ કરો (મૂળ સાઈઝ લોક)',
+        removePhoto: 'ફોટો દૂર કરો',
+        promptLabel: 'પ્રોમ્પ્ટ',
+        t2iPlaceholder: 'તમે કેવી ઈમેજ બનાવવા માંગો છો તે લખો...',
+        artStyle: 'આર્ટ સ્ટાઈલ',
+        aspectRatio: 'આસ્પેક્ટ રેશિયો',
+        generateImage: 'ઈમેજ બનાવો',
+        uploadPhotoClean: 'સાફ કરવા માટે ફોટો અપલોડ કરો',
+        tapUploadPhoto: 'ફોટો અપલોડ કરવા ટેપ કરો',
+        removalMode: 'રિમૂવલ મોડ',
+        autoRemoveAll: 'ઓટો રિમૂવ ઓલ',
+        brushHighlight: 'બ્રશ / હાઈલાઈટ એરિયા',
+        brushSize: 'બ્રશ સાઈઝ',
+        undoStroke: 'અનડુ સ્ટ્રોક',
+        clearBrush: 'બ્રશ સાફ કરો',
+        removeWatermarkBtn: 'વોટરમાર્ક અને ટેક્સ્ટ દૂર કરો',
+        beforeAfter: 'પહેલાં / પછી',
+        cleanAgain: 'ફરીથી સાફ કરો',
+        motionStyle: 'મોશન સ્ટાઈલ',
+        durationLabel: 'અવધિ',
+        exportWebm: 'WebM વિડિયો એક્સપોર્ટ કરો',
+        filterPresets: 'ફિલ્ટર પ્રીસેટ્સ',
+        exportRemix: 'રિમિક્સ WebM એક્સપોર્ટ',
+        restyleFrame: 'AI રિસ્ટાઈલ ફ્રેમ',
+        uploadBtn: 'અપલોડ',
+        catAll: 'બધા',
+        catAiImg: 'AI ઈમેજ',
+        catMyPhoto: 'મારા ફોટા',
+        catCleaned: 'ક્લીન કરેલા',
+        catVideos: 'વિડિયો',
+        galleryEmpty: 'હજી કોઈ સર્જન સેવ નથી. નવું બનાવો અથવા અપલોડ કરો.',
+        settingsTitle: 'સેટિંગ્સ',
+        apiKeyLabel: 'Gemini API કી',
+        saveApiKey: 'API કી સેવ કરો',
+        appearanceLabel: 'થીમ',
+        languageLabel: 'એપ ભાષા',
+        sendToT2I: 'ટેક્સ્ટ-થી-ઈમેજમાં એડિટ',
+        sendToWm: 'વોટરમાર્ક દૂર કરો',
+        sendToI2V: 'વિડિયો એનિમેટ કરો'
+      }
+    };
+
+    /* ---------------- GLOBAL STATE ---------------- */
+    const state = {
+      theme: localStorage.getItem('blupix_theme') || 'light',
+      lang: localStorage.getItem('blupix_lang') || 'en',
+      apiKey: localStorage.getItem('blupix_api_key') || '',
+      homeAttach: null, // { type: 'image'|'video', file, dataUrl, name }
+      chatHistory: [],
+      chatAttach: null,
+      // Character swap
+      char1: null,
+      char2: null,
+      charVideo: null, // { file, url, duration, width, height }
+      charFps: 0.5,
+      charCancel: false,
+      charResultBlob: null,
+      // Text to Image
+      t2iRef: null, // { dataUrl, mimeType, width, height }
+      t2iStyle: 'Natural',
+      t2iRatio: 'original',
+      t2iResultBlob: null,
+      // Watermark
+      wmSource: null, // { img, dataUrl, width, height }
+      wmMode: 'auto',
+      wmStrokes: [],
+      wmDrawing: false,
+      wmResultBlob: null,
+      wmResultDataUrl: null,
+      // Image to Video
+      i2vImg: null,
+      i2vMotion: 'zoom',
+      i2vAnimId: null,
+      i2vResultBlob: null,
+      // Video to Video
+      v2vFile: null,
+      v2vPreset: 'original',
+      v2vAnimId: null,
+      v2vResultBlob: null,
+      v2vResultType: 'video',
+      // Gallery
+      galleryFilter: 'all',
+      activeGalleryItem: null
+    };
+
+    /* ---------------- INDEXEDDB PERMANENT GALLERY ---------------- */
+    const DB_NAME = 'BlupixAIGalleryDB';
+    const DB_STORE = 'creations';
+    let dbPromise = null;
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            const store = db.createObjectStore(DB_STORE, { keyPath: 'id' });
+            store.createIndex('createdAt', 'createdAt', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    async function saveToGalleryDB({ category, mediaType, blob, title }) {
+      try {
+        const db = await openDB();
+        const item = {
+          id: 'bp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          category, // 'ai_image' | 'my_photo' | 'cleaned' | 'video'
+          mediaType, // 'image' | 'video'
+          blob,
+          title: title || 'Blupix Creation',
+          createdAt: Date.now()
+        };
+        await new Promise((res, rej) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(item);
+          tx.oncomplete = res;
+          tx.onerror = () => rej(tx.error);
+        });
+        updateGalleryCount();
+        return item;
+      } catch (err) {
+        console.error('IndexedDB save failed:', err);
+        return null;
+      }
+    }
+
+    async function getAllGalleryDB() {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).getAll();
+        req.onsuccess = () => res((req.result || []).sort((a, b) => b.createdAt - a.createdAt));
+        req.onerror = () => rej(req.error);
+      });
+    }
+
+    async function deleteGalleryDB(id) {
+      const db = await openDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = res;
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+
+    async function updateGalleryCount() {
+      try {
+        const items = await getAllGalleryDB();
+        const el = document.getElementById('home-gallery-count');
+        if (el) el.textContent = String(items.length);
+      } catch (_) {}
+    }
+
+    /* ---------------- TOAST NOTIFICATIONS ---------------- */
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className = `toast-item ${type}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    /* ---------------- PROGRESS TRACKER ---------------- */
+    function createProgressTracker(containerId, estimatedSeconds = 12) {
+      const wrap = document.getElementById(containerId);
+      wrap.classList.remove('is-hidden');
+      const startTime = performance.now();
+      let currentPct = 2;
+      let statusLabel = 'Processing...';
+
+      wrap.innerHTML = `
+        <div class="progress-card">
+          <div class="progress-top">
+            <span class="prog-status">${statusLabel}</span>
+            <span class="prog-pct">2%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:2%"></div>
+          </div>
+          <div class="progress-meta">
+            <span class="prog-eta">~${estimatedSeconds}s left</span>
+            <span class="prog-elapsed">Elapsed: 0.0s</span>
+          </div>
+        </div>
+      `;
+
+      const elStatus = wrap.querySelector('.prog-status');
+      const elPct = wrap.querySelector('.prog-pct');
+      const elFill = wrap.querySelector('.progress-fill');
+      const elEta = wrap.querySelector('.prog-eta');
+      const elElapsed = wrap.querySelector('.prog-elapsed');
+
+      const timer = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        elElapsed.textContent = `Elapsed: ${elapsed.toFixed(1)}s`;
+        if (currentPct > 2 && currentPct < 100) {
+          const rem = Math.max(1, Math.round((elapsed / (currentPct / 100)) - elapsed));
+          elEta.textContent = `~${rem}s left`;
+        }
+      }, 100);
+
+      return {
+        update(pct, label) {
+          currentPct = Math.min(99, Math.max(0, Math.round(pct)));
+          if (label) elStatus.textContent = label;
+          elPct.textContent = `${currentPct}%`;
+          elFill.style.width = `${currentPct}%`;
+        },
+        finish() {
+          clearInterval(timer);
+          const totalSec = ((performance.now() - startTime) / 1000).toFixed(1);
+          elPct.textContent = '100%';
+          elFill.style.width = '100%';
+          elEta.textContent = '0s left';
+          elElapsed.textContent = `Elapsed: ${totalSec}s`;
+          setTimeout(() => wrap.classList.add('is-hidden'), 450);
+          return totalSec;
+        },
+        abort() {
+          clearInterval(timer);
+          wrap.classList.add('is-hidden');
+        }
+      };
+    }
+
+    /* ---------------- FILE, BLOB, DOWNLOAD & SHARE HELPERS ---------------- */
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function dataUrlToBase64(dataUrl) {
+      const idx = dataUrl.indexOf(',');
+      return idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+    }
+
+    function base64ToBlob(b64, mime = 'image/png') {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: mime });
+    }
+
+    async function enforceExactDimensions(dataUrl, targetW, targetH) {
+      const img = await loadImage(dataUrl);
+      const c = document.createElement('canvas');
+      c.width = targetW;
+      c.height = targetH;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+      const outUrl = c.toDataURL('image/png');
+      const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+      return { dataUrl: outUrl, blob };
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function shareBlob(blob, filename, title = 'Blupix AI') {
+      try {
+        const file = new File([blob], filename, { type: blob.type || 'application/octet-stream' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      downloadBlob(blob, filename);
+      showToast('Downloaded file for sharing', 'info');
+    }
+
+    /* ---------------- GEMINI API WITH EXPONENTIAL BACKOFF ---------------- */
+    async function fetchGeminiWithRetry(model, payload, maxRetries = 3) {
+      const key = state.apiKey.trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) return await resp.json();
+          const errData = await resp.json().catch(() => ({}));
+          const msg = errData?.error?.message || `HTTP ${resp.status}`;
+          if ((resp.status === 429 || resp.status >= 500) && attempt < maxRetries) {
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          throw new Error(msg);
+        } catch (err) {
+          if (attempt < maxRetries && !err.message.includes('API key')) {
+            await new Promise((r) => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    async function callGeminiText(contents, systemPrompt) {
+      const payload = { contents };
+      if (systemPrompt) {
+        payload.systemInstruction = { parts: [{ text: systemPrompt }] };
+      }
+      const data = await fetchGeminiWithRetry('gemini-3-flash-preview', payload);
+      return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    }
+
+    async function callGeminiImage(parts, aspectRatio = null) {
+      const models = ['gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image'];
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const payload = {
+            contents: [{ role: 'user', parts }],
+            generationConfig: {
+              responseModalities: ['TEXT', 'IMAGE']
+            }
+          };
+          if (aspectRatio && aspectRatio !== 'original') {
+            payload.generationConfig.imageConfig = { aspectRatio };
+          }
+          const data = await fetchGeminiWithRetry(model, payload);
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+          if (imgPart) {
+            return {
+              base64: imgPart.inlineData.data,
+              mimeType: imgPart.inlineData.mimeType || 'image/png'
+            };
+          }
+          const txt = data?.candidates?.[0]?.content?.parts?.find((p) => p.text)?.text;
+          throw new Error(txt || 'No image returned by model');
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('Image generation failed');
+    }
+
+    /* ---------------- THEME, LANGUAGE & NAVIGATION ---------------- */
+    function applyTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem('blupix_theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('meta-theme-color').setAttribute('content', theme === 'dark' ? '#222738' : '#FAF9F6');
+      document.getElementById('icon-theme-sun').classList.toggle('is-hidden', theme === 'dark');
+      document.getElementById('icon-theme-moon').classList.toggle('is-hidden', theme !== 'dark');
+      document.getElementById('btn-set-light').classList.toggle('active', theme === 'light');
+      document.getElementById('btn-set-dark').classList.toggle('active', theme === 'dark');
+    }
+
+    function applyLanguage(lang) {
+      state.lang = I18N[lang] ? lang : 'en';
+      localStorage.setItem('blupix_lang', state.lang);
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (dict[k]) el.setAttribute('placeholder', dict[k]);
+      });
+      document.getElementById('lang-pill-text').textContent = dict.langName;
+      document.querySelectorAll('#settings-lang-group .choice-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+      updateApiStatusUI();
+    }
+
+    function updateApiStatusUI() {
+      const dot = document.getElementById('api-status-dot');
+      const txt = document.getElementById('api-status-text');
+      const dict = I18N[state.lang];
+      if (state.apiKey.trim().length > 8) {
+        dot.classList.add('connected');
+        txt.textContent = dict.apiConnected;
+      } else {
+        dot.classList.remove('connected');
+        txt.textContent = dict.addApiKey;
+      }
+    }
+
+    const ALL_VIEWS = ['home', 'chat', 'charswap', 'txt2img', 'watermark', 'img2vid', 'vid2vid', 'gallery'];
+
+    function navigateTo(viewName) {
+      ALL_VIEWS.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden-view', v !== viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (viewName === 'gallery') renderGallery();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden-modal');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden-modal');
+    }
+
+    /* ---------------- HOME QUICK PROMPT ROUTING ---------------- */
+    async function handleQuickGo() {
+      const text = document.getElementById('home-quick-input').value.trim();
+      const att = state.homeAttach;
+
+      if (!text && !att) {
+        showToast('Enter a prompt or attach media first', 'info');
+        return;
+      }
+
+      if (att && att.type === 'video') {
+        navigateTo('vid2vid');
+        loadV2VVideoFile(att.file);
+        clearHomeAttach();
+        return;
+      }
+
+      const imageKeywords = /\b(draw|generate|create an image|make a photo|picture of|illustration|logo|poster|wallpaper|anime|3d render|edit this photo)\b/i;
+      if ((att && att.type === 'image') || imageKeywords.test(text)) {
+        navigateTo('txt2img');
+        if (text) document.getElementById('t2i-prompt').value = text;
+        if (att && att.type === 'image') {
+          await setT2IRefFromFile(att.file);
+        }
+        clearHomeAttach();
+        document.getElementById('home-quick-input').value = '';
+        return;
+      }
+
+      // Default: route to Chat with Blupix
+      navigateTo('chat');
+      document.getElementById('chat-input').value = text;
+      document.getElementById('home-quick-input').value = '';
+      sendChatMessage();
+    }
+
+    function clearHomeAttach() {
+      state.homeAttach = null;
+      document.getElementById('home-attach-chip').classList.add('is-hidden');
+      document.getElementById('home-file-input').value = '';
+    }
+
+    /* ---------------- STUDIO 1: CHAT WITH BLUPIX ---------------- */
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = '';
+      if (state.chatHistory.length === 0) {
+        const welcome = document.createElement('div');
+        welcome.className = 'chat-bubble ai';
+        welcome.textContent = state.lang === 'gu'
+          ? 'નમસ્તે! હું Blupix AI છું. તમે મને કંઈપણ પૂછી શકો છો અથવા ફોટો મોકલી શકો છો.'
+          : state.lang === 'hinglish'
+            ? 'Namaste! Main Blupix AI hoon. Mujhse kuch bhi puchho ya photo bhejo.'
+            : 'Hello! I am Blupix AI. Ask me anything or attach a photo for visual Q&A.';
+        box.appendChild(welcome);
+        return;
+      }
+      state.chatHistory.forEach((m) => {
+        const div = document.createElement('div');
+        div.className = `chat-bubble ${m.role === 'user' ? 'user' : 'ai'}`;
+        if (m.imageUrl) {
+          const img = document.createElement('img');
+          img.src = m.imageUrl;
+          div.appendChild(img);
+        }
+        const span = document.createElement('div');
+        span.textContent = m.text;
+        div.appendChild(span);
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      const att = state.chatAttach;
+      if (!text && !att) return;
+
+      const userMsg = { role: 'user', text: text || 'Analyze this image', imageUrl: att?.dataUrl || null, mimeType: att?.mimeType || null };
+      state.chatHistory.push(userMsg);
+      input.value = '';
+      state.chatAttach = null;
+      document.getElementById('chat-attach-chip').classList.add('is-hidden');
+      document.getElementById('chat-file-input').value = '';
+      renderChat();
+
+      const thinking = { role: 'model', text: 'Thinking...' };
+      state.chatHistory.push(thinking);
+      renderChat();
+
+      try {
+        const langRule = state.lang === 'gu'
+          ? 'Always reply in natural Gujarati script (ગુજરાતી).'
+          : state.lang === 'hinglish'
+            ? 'Always reply in natural Hinglish (Hindi written in Roman English script).'
+            : 'Always reply in clear, concise English.';
+        const sysPrompt = `You are Blupix AI, a helpful assistant for general knowledge, study help, writing, and ideas. ${langRule} Do not use emojis.`;
+
+        const contents = state.chatHistory.slice(0, -1).map((m) => {
+          const parts = [];
+          if (m.text) parts.push({ text: m.text });
+          if (m.imageUrl) {
+            parts.push({ inlineData: { mimeType: m.mimeType || 'image/jpeg', data: dataUrlToBase64(m.imageUrl) } });
+          }
+          return { role: m.role === 'user' ? 'user' : 'model', parts };
+        });
+
+        const reply = await callGeminiText(contents, sysPrompt);
+        thinking.text = reply || 'No response received.';
+      } catch (err) {
+        thinking.text = `Error: ${err.message}`;
+        showToast(err.message, 'error');
+      }
+      renderChat();
+    }
+
+    /* ---------------- STUDIO 2: CHARACTER SWAP VIDEO (MAX 15s REAL WEBM) ---------------- */
+    async function extractVideoFrame(videoEl, timeSec, w, h) {
+      return new Promise((resolve, reject) => {
+        const onSeeked = () => {
+          videoEl.removeEventListener('seeked', onSeeked);
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(videoEl, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.88));
+        };
+        videoEl.addEventListener('seeked', onSeeked);
+        videoEl.currentTime = Math.min(Math.max(0, timeSec), Math.max(0, videoEl.duration - 0.05));
+      });
+    }
+
+    async function compileFramesToWebM(frameImgs, width, height, durationSec, sourceVideoUrl, startSec) {
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(30);
+
+      // Try mixing original audio via Web Audio API
+      let audioCtx = null;
+      let audioEl = null;
+      try {
+        audioEl = document.createElement('video');
+        audioEl.src = sourceVideoUrl;
+        audioEl.crossOrigin = 'anonymous';
+        audioEl.muted = false;
+        audioEl.currentTime = startSec;
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const srcNode = audioCtx.createMediaElementSource(audioEl);
+        const dest = audioCtx.createMediaStreamDestination();
+        srcNode.connect(dest);
+        dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t));
+      } catch (_) {}
+
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? 'video/webm;codecs=vp9,opus'
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+          ? 'video/webm;codecs=vp8'
+          : 'video/webm';
+
+      const recorder = new MediaRecorder(stream, { mimeType });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = () => {
+          if (audioEl) { audioEl.pause(); audioEl.src = ''; }
+          if (audioCtx) audioCtx.close().catch(() => {});
+          resolve(new Blob(chunks, { type: 'video/webm' }));
+        };
+      });
+
+      recorder.start();
+      if (audioEl) audioEl.play().catch(() => {});
+
+      const totalMs = durationSec * 1000;
+      const t0 = performance.now();
+
+      await new Promise((resolve) => {
+        function drawLoop() {
+          const elapsed = performance.now() - t0;
+          const progress = Math.min(1, elapsed / totalMs);
+          const exactIdx = progress * (frameImgs.length - 1);
+          const idx0 = Math.floor(exactIdx);
+          const idx1 = Math.min(frameImgs.length - 1, idx0 + 1);
+          const alpha = exactIdx - idx0;
+
+          ctx.globalAlpha = 1;
+          ctx.drawImage(frameImgs[idx0], 0, 0, width, height);
+          if (idx1 !== idx0 && alpha > 0.01) {
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(frameImgs[idx1], 0, 0, width, height);
+            ctx.globalAlpha = 1;
+          }
+
+          if (elapsed < totalMs) {
+            requestAnimationFrame(drawLoop);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(drawLoop);
+      });
+
+      recorder.stop();
+      return await donePromise;
+    }
+
+    async function runCharacterSwap() {
+      if (!state.char1 || !state.char2 || !state.charVideo) {
+        showToast('Upload Character 1, Character 2, and Reference Video', 'error');
+        return;
+      }
+
+      const startSec = state.charVideo.duration > 15 ? parseFloat(document.getElementById('char-start-slider').value) : 0;
+      const clipDur = state.charVideo.duration > 15
+        ? Math.min(15, parseFloat(document.getElementById('char-dur-slider').value))
+        : Math.min(15, state.charVideo.duration);
+
+      const frameCount = Math.min(22, Math.max(2, Math.round(clipDur * state.charFps)));
+      const promptText = document.getElementById('char-prompt-input').value.trim() || DEFAULT_CHAR_SWAP_PROMPT;
+
+      state.charCancel = false;
+      document.getElementById('btn-char-generate').disabled = true;
+      document.getElementById('btn-char-cancel').classList.remove('is-hidden');
+      document.getElementById('char-result-card').classList.add('is-hidden');
+      const filmstrip = document.getElementById('char-filmstrip');
+      filmstrip.innerHTML = '';
+      document.getElementById('char-filmstrip-card').classList.remove('is-hidden');
+
+      const tracker = createProgressTracker('char-progress-wrap', Math.max(10, frameCount * 4));
+
+      try {
+        const vid = document.createElement('video');
+        vid.src = state.charVideo.url;
+        vid.muted = true;
+        vid.playsInline = true;
+        await new Promise((res) => { vid.onloadeddata = res; });
+
+        const w = state.charVideo.width || 640;
+        const h = state.charVideo.height || 360;
+        const generatedImgs = [];
+
+        for (let i = 0; i < frameCount; i++) {
+          if (state.charCancel) throw new Error('Cancelled by user');
+          const t = startSec + (frameCount > 1 ? (i / (frameCount - 1)) * clipDur : 0);
+          tracker.update((i / (frameCount + 1)) * 85, `Swapping frame ${i + 1} of ${frameCount}...`);
+
+          const frameDataUrl = await extractVideoFrame(vid, t, w, h);
+          const parts = [
+            { text: `${promptText}\n\nThis is frame ${i + 1} of ${frameCount}. Output image must strictly match the exact framing and aspect ratio of the reference video frame (${w}x${h}).` },
+            { inlineData: { mimeType: state.char1.mimeType, data: dataUrlToBase64(state.char1.dataUrl) } },
+            { inlineData: { mimeType: state.char2.mimeType, data: dataUrlToBase64(state.char2.dataUrl) } },
+            { inlineData: { mimeType: 'image/jpeg', data: dataUrlToBase64(frameDataUrl) } }
+          ];
+
+          const res = await callGeminiImage(parts);
+          const rawUrl = `data:${res.mimeType};base64,${res.base64}`;
+          const sized = await enforceExactDimensions(rawUrl, w, h);
+          const imgObj = await loadImage(sized.dataUrl);
+          generatedImgs.push(imgObj);
+
+          const thumb = document.createElement('img');
+          thumb.src = sized.dataUrl;
+          filmstrip.appendChild(thumb);
+          filmstrip.scrollLeft = filmstrip.scrollWidth;
+        }
+
+        if (state.charCancel) throw new Error('Cancelled by user');
+        tracker.update(90, 'Compiling WebM video with audio...');
+        const webmBlob = await compileFramesToWebM(generatedImgs, w, h, clipDur, state.charVideo.url, startSec);
+        state.charResultBlob = webmBlob;
+
+        const sec = tracker.finish();
+        document.getElementById('char-done-badge').textContent = `Done in ${sec}s`;
+        const resVid = document.getElementById('char-result-video');
+        resVid.src = URL.createObjectURL(webmBlob);
+        document.getElementById('char-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'video', mediaType: 'video', blob: webmBlob, title: 'Character Swap Video' });
+        showToast('Character Swap video saved to gallery', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-char-generate').disabled = false;
+        document.getElementById('btn-char-cancel').classList.add('is-hidden');
+      }
+    }
+
+    /* ---------------- STUDIO 3: TEXT TO IMAGE ---------------- */
+    async function setT2IRefFromFile(file) {
+      const dataUrl = await fileToDataUrl(file);
+      const img = await loadImage(dataUrl);
+      state.t2iRef = { dataUrl, mimeType: file.type || 'image/png', width: img.naturalWidth, height: img.naturalHeight };
+      document.getElementById('t2i-ref-preview').src = dataUrl;
+      document.getElementById('t2i-ref-preview').classList.remove('is-hidden');
+      document.getElementById('t2i-ref-icon').classList.add('is-hidden');
+      document.getElementById('btn-t2i-clear-ref').classList.remove('is-hidden');
+      document.getElementById('t2i-orig-size').textContent = `${img.naturalWidth} x ${img.naturalHeight}px (Locked)`;
+
+      // Lock Original (Same Size) as default
+      state.t2iRatio = 'original';
+      document.querySelectorAll('#t2i-ratio-group .choice-pill').forEach((b) => {
+        b.classList.toggle('active', b.dataset.ratio === 'original');
+      });
+
+      await saveToGalleryDB({ category: 'my_photo', mediaType: 'image', blob: file, title: file.name || 'Uploaded Photo' });
+    }
+
+    async function runTextToImage() {
+      const prompt = document.getElementById('t2i-prompt').value.trim();
+      if (!prompt && !state.t2iRef) {
+        showToast('Please enter a prompt', 'error');
+        return;
+      }
+
+      document.getElementById('btn-t2i-generate').disabled = true;
+      document.getElementById('t2i-result-card').classList.add('is-hidden');
+      const tracker = createProgressTracker('t2i-progress-wrap', 8);
+
+      try {
+        tracker.update(25, 'Generating with Blupix AI...');
+        const styleText = state.t2iStyle !== 'Natural' ? ` Style: ${state.t2iStyle}.` : '';
+        const sizeRule = (state.t2iRef && state.t2iRatio === 'original')
+          ? ` Strictly preserve the exact original framing, composition, and aspect ratio (${state.t2iRef.width}x${state.t2iRef.height}).`
+          : '';
+        const parts = [{ text: `${prompt || 'Enhance this image.'}${styleText}${sizeRule}` }];
+        if (state.t2iRef) {
+          parts.push({ inlineData: { mimeType: state.t2iRef.mimeType, data: dataUrlToBase64(state.t2iRef.dataUrl) } });
+        }
+
+        const res = await callGeminiImage(parts, state.t2iRatio);
+        tracker.update(80, 'Finalizing image...');
+        let outUrl = `data:${res.mimeType};base64,${res.base64}`;
+        let outBlob = base64ToBlob(res.base64, res.mimeType);
+        let dimsText = 'Generated Image';
+
+        if (state.t2iRef && state.t2iRatio === 'original') {
+          const locked = await enforceExactDimensions(outUrl, state.t2iRef.width, state.t2iRef.height);
+          outUrl = locked.dataUrl;
+          outBlob = locked.blob;
+          dimsText = `${state.t2iRef.width} x ${state.t2iRef.height}px`;
+        } else {
+          const im = await loadImage(outUrl);
+          dimsText = `${im.naturalWidth} x ${im.naturalHeight}px`;
+        }
+
+        state.t2iResultBlob = outBlob;
+        const sec = tracker.finish();
+        document.getElementById('t2i-result-dims').textContent = dimsText;
+        document.getElementById('t2i-done-badge').textContent = `Done in ${sec}s`;
+        document.getElementById('t2i-result-img').src = outUrl;
+        document.getElementById('t2i-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'ai_image', mediaType: 'image', blob: outBlob, title: prompt.slice(0, 32) || 'AI Image' });
+        showToast('Image saved to My Creations', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-t2i-generate').disabled = false;
+      }
+    }
+
+    /* ---------------- STUDIO 4: WATERMARK & TEXT REMOVER ---------------- */
+    async function loadWatermarkImage(dataUrl, fileBlob = null) {
+      const img = await loadImage(dataUrl);
+      state.wmSource = { img, dataUrl, width: img.naturalWidth, height: img.naturalHeight };
+      state.wmStrokes = [];
+      document.getElementById('wm-orig-size').textContent = `${img.naturalWidth} x ${img.naturalHeight}px (Locked)`;
+      document.getElementById('wm-editor-wrap').classList.remove('is-hidden');
+
+      const baseCanvas = document.getElementById('wm-base-canvas');
+      const maskCanvas = document.getElementById('wm-mask-canvas');
+      baseCanvas.width = img.naturalWidth;
+      baseCanvas.height = img.naturalHeight;
+      maskCanvas.width = img.naturalWidth;
+      maskCanvas.height = img.naturalHeight;
+      baseCanvas.getContext('2d').drawImage(img, 0, 0);
+      maskCanvas.getContext('2d').clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+      if (fileBlob) {
+        await saveToGalleryDB({ category: 'my_photo', mediaType: 'image', blob: fileBlob, title: 'Photo for Cleaning' });
+      }
+    }
+
+    function redrawWmMask() {
+      const maskCanvas = document.getElementById('wm-mask-canvas');
+      const ctx = maskCanvas.getContext('2d');
+      ctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      state.wmStrokes.forEach((stroke) => {
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.55)';
+        ctx.lineWidth = stroke.size;
+        ctx.beginPath();
+        stroke.points.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+      });
+    }
+
+    function setupWmBrushEvents() {
+      const maskCanvas = document.getElementById('wm-mask-canvas');
+      function getPos(e) {
+        const rect = maskCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * maskCanvas.width,
+          y: ((clientY - rect.top) / rect.height) * maskCanvas.height
+        };
+      }
+      function start(e) {
+        if (state.wmMode !== 'brush' || !state.wmSource) return;
+        e.preventDefault();
+        state.wmDrawing = true;
+        const scale = maskCanvas.width / maskCanvas.getBoundingClientRect().width;
+        const size = parseInt(document.getElementById('wm-brush-slider').value, 10) * scale;
+        state.wmStrokes.push({ size, points: [getPos(e)] });
+        redrawWmMask();
+      }
+      function move(e) {
+        if (!state.wmDrawing) return;
+        e.preventDefault();
+        state.wmStrokes[state.wmStrokes.length - 1].points.push(getPos(e));
+        redrawWmMask();
+      }
+      function end() { state.wmDrawing = false; }
+
+      maskCanvas.addEventListener('mousedown', start);
+      maskCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      maskCanvas.addEventListener('touchstart', start, { passive: false });
+      maskCanvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    async function runWatermarkClean() {
+      if (!state.wmSource) {
+        showToast('Upload a photo first', 'error');
+        return;
+      }
+      document.getElementById('btn-wm-clean').disabled = true;
+      const tracker = createProgressTracker('wm-progress-wrap', 9);
+
+      try {
+        tracker.update(25, 'Removing watermarks & reconstructing background...');
+        const parts = [];
+        if (state.wmMode === 'brush' && state.wmStrokes.length > 0) {
+          // Composite original + red highlight guide
+          const comp = document.createElement('canvas');
+          comp.width = state.wmSource.width;
+          comp.height = state.wmSource.height;
+          const cctx = comp.getContext('2d');
+          cctx.drawImage(document.getElementById('wm-base-canvas'), 0, 0);
+          cctx.drawImage(document.getElementById('wm-mask-canvas'), 0, 0);
+          const guideUrl = comp.toDataURL('image/png');
+          parts.push({
+            text: `Cleanly remove all watermarks, logos, text, dates, or objects highlighted in red in the second reference image from the first original image. Seamlessly reconstruct the natural background. Preserve the exact original framing, colors, sharpness, and dimensions (${state.wmSource.width}x${state.wmSource.height}).`
+          });
+          parts.push({ inlineData: { mimeType: 'image/png', data: dataUrlToBase64(state.wmSource.dataUrl) } });
+          parts.push({ inlineData: { mimeType: 'image/png', data: dataUrlToBase64(guideUrl) } });
+        } else {
+          parts.push({
+            text: `Automatically detect and cleanly remove ALL watermarks, logos, text overlays, dates, and stamps from this photo. Seamlessly reconstruct the underlying background with natural texture and lighting. Keep everything else identical at the exact original framing and dimensions (${state.wmSource.width}x${state.wmSource.height}).`
+          });
+          parts.push({ inlineData: { mimeType: 'image/png', data: dataUrlToBase64(state.wmSource.dataUrl) } });
+        }
+
+        const res = await callGeminiImage(parts);
+        tracker.update(80, 'Locking exact original dimensions...');
+        const rawUrl = `data:${res.mimeType};base64,${res.base64}`;
+        const locked = await enforceExactDimensions(rawUrl, state.wmSource.width, state.wmSource.height);
+
+        state.wmResultBlob = locked.blob;
+        state.wmResultDataUrl = locked.dataUrl;
+        const sec = tracker.finish();
+
+        document.getElementById('wm-done-badge').textContent = `Done in ${sec}s`;
+        document.getElementById('wm-before-img').src = state.wmSource.dataUrl;
+        document.getElementById('wm-after-img').src = locked.dataUrl;
+        setComparePercent(50);
+        document.getElementById('wm-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'cleaned', mediaType: 'image', blob: locked.blob, title: 'Cleaned Photo' });
+        showToast('Cleaned photo saved to My Creations', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-wm-clean').disabled = false;
+      }
+    }
+
+    function setComparePercent(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      document.getElementById('wm-after-layer').style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      document.getElementById('wm-compare-divider').style.left = `${clamped}%`;
+      document.getElementById('wm-compare-handle').style.left = `${clamped}%`;
+    }
+
+    function setupCompareSlider() {
+      const wrap = document.getElementById('wm-compare');
+      let dragging = false;
+      function update(e) {
+        const rect = wrap.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        setComparePercent(((clientX - rect.left) / rect.width) * 100);
+      }
+      wrap.addEventListener('mousedown', (e) => { dragging = true; update(e); });
+      window.addEventListener('mousemove', (e) => { if (dragging) update(e); });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      wrap.addEventListener('touchstart', (e) => { dragging = true; update(e); }, { passive: true });
+      wrap.addEventListener('touchmove', (e) => { if (dragging) update(e); }, { passive: true });
+      window.addEventListener('touchend', () => { dragging = false; });
+    }
+
+    /* ---------------- STUDIO 5: IMAGE TO VIDEO ---------------- */
+    function drawI2VFrame(ctx, img, w, h, progress, motion) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      if (motion === 'zoom') {
+        const s = 1 + progress * 0.22;
+        ctx.scale(s, s);
+      } else if (motion === 'pan') {
+        const s = 1.18;
+        ctx.scale(s, s);
+        ctx.translate((progress - 0.5) * -w * 0.14, 0);
+      } else if (motion === 'orbit') {
+        const angle = progress * Math.PI * 2;
+        ctx.scale(1.16, 1.16);
+        ctx.translate(Math.cos(angle) * w * 0.04, Math.sin(angle) * h * 0.03);
+        ctx.rotate(Math.sin(angle) * 0.025);
+      } else {
+        const s = 1.08 + Math.sin(progress * Math.PI) * 0.1;
+        ctx.scale(s, s);
+        ctx.translate(Math.sin(progress * Math.PI * 2) * w * 0.03, Math.cos(progress * Math.PI) * h * 0.02);
+      }
+      ctx.drawImage(img, -w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+
+    async function loadI2VImage(dataUrl, fileBlob = null) {
+      const img = await loadImage(dataUrl);
+      state.i2vImg = img;
+      const canvas = document.getElementById('i2v-preview-canvas');
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.naturalWidth);
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      canvas.classList.remove('is-hidden');
+
+      if (state.i2vAnimId) cancelAnimationFrame(state.i2vAnimId);
+      const ctx = canvas.getContext('2d');
+      const t0 = performance.now();
+      function loop() {
+        const durMs = parseInt(document.getElementById('i2v-dur-slider').value, 10) * 1000;
+        const prog = ((performance.now() - t0) % durMs) / durMs;
+        drawI2VFrame(ctx, img, canvas.width, canvas.height, prog, state.i2vMotion);
+        state.i2vAnimId = requestAnimationFrame(loop);
+      }
+      loop();
+
+      if (fileBlob) {
+        await saveToGalleryDB({ category: 'my_photo', mediaType: 'image', blob: fileBlob, title: 'Image to Video Source' });
+      }
+    }
+
+    async function exportI2VWebM() {
+      if (!state.i2vImg) {
+        showToast('Upload a photo first', 'error');
+        return;
+      }
+      const durSec = parseInt(document.getElementById('i2v-dur-slider').value, 10);
+      const canvas = document.getElementById('i2v-preview-canvas');
+      const ctx = canvas.getContext('2d');
+      document.getElementById('btn-i2v-export').disabled = true;
+      const tracker = createProgressTracker('i2v-progress-wrap', durSec);
+
+      try {
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        const done = new Promise((res) => { recorder.onstop = () => res(new Blob(chunks, { type: 'video/webm' })); });
+
+        recorder.start();
+        const totalMs = durSec * 1000;
+        const t0 = performance.now();
+        await new Promise((res) => {
+          function step() {
+            const elapsed = performance.now() - t0;
+            const prog = Math.min(1, elapsed / totalMs);
+            drawI2VFrame(ctx, state.i2vImg, canvas.width, canvas.height, prog, state.i2vMotion);
+            tracker.update(prog * 98, 'Recording WebM video...');
+            if (elapsed < totalMs) requestAnimationFrame(step);
+            else res();
+          }
+          requestAnimationFrame(step);
+        });
+        recorder.stop();
+        const blob = await done;
+        state.i2vResultBlob = blob;
+
+        const sec = tracker.finish();
+        document.getElementById('i2v-done-badge').textContent = `Done in ${sec}s`;
+        document.getElementById('i2v-result-video').src = URL.createObjectURL(blob);
+        document.getElementById('i2v-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'video', mediaType: 'video', blob, title: `Image to Video (${state.i2vMotion})` });
+        showToast('Video saved to My Creations', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-i2v-export').disabled = false;
+      }
+    }
+
+    /* ---------------- STUDIO 6: VIDEO TO VIDEO REMIX ---------------- */
+    function getV2VFilterString() {
+      const b = document.getElementById('v2v-bright').value;
+      const c = document.getElementById('v2v-contrast').value;
+      const s = document.getElementById('v2v-sat').value;
+      let preset = '';
+      if (state.v2vPreset === 'anime') preset = 'saturate(145%) contrast(112%) brightness(106%)';
+      else if (state.v2vPreset === 'vintage') preset = 'sepia(48%) contrast(95%) brightness(102%)';
+      else if (state.v2vPreset === 'blue') preset = 'hue-rotate(15deg) saturate(120%) brightness(105%)';
+      else if (state.v2vPreset === 'sketch') preset = 'grayscale(85%) contrast(145%) brightness(110%)';
+      return `${preset} brightness(${b}%) contrast(${c}%) saturate(${s}%)`.trim();
+    }
+
+    function loadV2VVideoFile(file) {
+      state.v2vFile = file;
+      const vid = document.getElementById('v2v-source-video');
+      vid.src = URL.createObjectURL(file);
+      vid.onloadeddata = () => {
+        const canvas = document.getElementById('v2v-preview-canvas');
+        canvas.width = vid.videoWidth || 640;
+        canvas.height = vid.videoHeight || 360;
+        canvas.classList.remove('is-hidden');
+        vid.play().catch(() => {});
+        const ctx = canvas.getContext('2d');
+        if (state.v2vAnimId) cancelAnimationFrame(state.v2vAnimId);
+        function loop() {
+          if (!vid.paused && !vid.ended) {
+            ctx.filter = getV2VFilterString();
+            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+            ctx.filter = 'none';
+          }
+          state.v2vAnimId = requestAnimationFrame(loop);
+        }
+        loop();
+      };
+    }
+
+    async function exportV2VRemix() {
+      const vid = document.getElementById('v2v-source-video');
+      if (!state.v2vFile || !vid.duration) {
+        showToast('Upload a video first', 'error');
+        return;
+      }
+      const durSec = Math.min(15, vid.duration);
+      const canvas = document.getElementById('v2v-preview-canvas');
+      const ctx = canvas.getContext('2d');
+      document.getElementById('btn-v2v-export').disabled = true;
+      const tracker = createProgressTracker('v2v-progress-wrap', Math.ceil(durSec));
+
+      try {
+        vid.loop = false;
+        vid.currentTime = 0;
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+        const done = new Promise((res) => { recorder.onstop = () => res(new Blob(chunks, { type: 'video/webm' })); });
+
+        recorder.start();
+        await vid.play();
+        const totalMs = durSec * 1000;
+        const t0 = performance.now();
+        await new Promise((res) => {
+          function step() {
+            const elapsed = performance.now() - t0;
+            ctx.filter = getV2VFilterString();
+            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+            ctx.filter = 'none';
+            tracker.update((elapsed / totalMs) * 98, 'Exporting remixed video...');
+            if (elapsed < totalMs && !vid.ended) requestAnimationFrame(step);
+            else res();
+          }
+          requestAnimationFrame(step);
+        });
+        recorder.stop();
+        vid.loop = true;
+        vid.play().catch(() => {});
+
+        const blob = await done;
+        state.v2vResultBlob = blob;
+        state.v2vResultType = 'video';
+        const sec = tracker.finish();
+        document.getElementById('v2v-done-badge').textContent = `Done in ${sec}s`;
+        document.getElementById('v2v-result-img').classList.add('is-hidden');
+        const rv = document.getElementById('v2v-result-video');
+        rv.classList.remove('is-hidden');
+        rv.src = URL.createObjectURL(blob);
+        document.getElementById('v2v-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'video', mediaType: 'video', blob, title: 'Remixed Video' });
+        showToast('Remixed video saved to gallery', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-v2v-export').disabled = false;
+      }
+    }
+
+    async function restyleV2VFrame() {
+      const canvas = document.getElementById('v2v-preview-canvas');
+      if (!state.v2vFile || canvas.classList.contains('is-hidden')) {
+        showToast('Upload a video first', 'error');
+        return;
+      }
+      document.getElementById('btn-v2v-restyle').disabled = true;
+      const tracker = createProgressTracker('v2v-progress-wrap', 8);
+
+      try {
+        tracker.update(30, 'Restyling current frame with AI...');
+        const frameUrl = canvas.toDataURL('image/png');
+        const res = await callGeminiImage([
+          { text: `Restyle this video frame in a high-quality ${state.v2vPreset} aesthetic while keeping the exact composition, subjects, and dimensions (${canvas.width}x${canvas.height}).` },
+          { inlineData: { mimeType: 'image/png', data: dataUrlToBase64(frameUrl) } }
+        ]);
+        const locked = await enforceExactDimensions(`data:${res.mimeType};base64,${res.base64}`, canvas.width, canvas.height);
+        state.v2vResultBlob = locked.blob;
+        state.v2vResultType = 'image';
+        const sec = tracker.finish();
+
+        document.getElementById('v2v-done-badge').textContent = `Done in ${sec}s`;
+        document.getElementById('v2v-result-video').classList.add('is-hidden');
+        const ri = document.getElementById('v2v-result-img');
+        ri.classList.remove('is-hidden');
+        ri.src = locked.dataUrl;
+        document.getElementById('v2v-result-card').classList.remove('is-hidden');
+
+        await saveToGalleryDB({ category: 'ai_image', mediaType: 'image', blob: locked.blob, title: 'AI Restyled Frame' });
+        showToast('Restyled frame saved to gallery', 'success');
+      } catch (err) {
+        tracker.abort();
+        showToast(err.message, 'error');
+      } finally {
+        document.getElementById('btn-v2v-restyle').disabled = false;
+      }
+    }
+
+    /* ---------------- STUDIO 7: MY CREATIONS GALLERY ---------------- */
+    async function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const empty = document.getElementById('gallery-empty');
+      grid.innerHTML = '';
+      const all = await getAllGalleryDB();
+      const filtered = state.galleryFilter === 'all' ? all : all.filter((i) => i.category === state.galleryFilter);
+
+      if (filtered.length === 0) {
+        empty.classList.remove('is-hidden');
+        return;
+      }
+      empty.classList.add('is-hidden');
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-item';
+        const url = URL.createObjectURL(item.blob);
+
+        if (item.mediaType === 'video') {
+          const v = document.createElement('video');
+          v.className = 'gallery-thumb';
+          v.src = url;
+          v.muted = true;
+          v.playsInline = true;
+          card.appendChild(v);
+        } else {
+          const im = document.createElement('img');
+          im.className = 'gallery-thumb';
+          im.src = url;
+          im.alt = item.title;
+          card.appendChild(im);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'gallery-meta';
+        meta.innerHTML = `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</span><span style="text-transform:uppercase; opacity:0.7;">${item.mediaType}</span>`;
+        card.appendChild(meta);
+
+        card.addEventListener('click', () => openGalleryItemModal(item, url));
+        grid.appendChild(card);
+      });
+    }
+
+    function openGalleryItemModal(item, objectUrl) {
+      state.activeGalleryItem = { item, objectUrl };
+      document.getElementById('modal-gal-title').textContent = item.title;
+      const imgEl = document.getElementById('modal-gal-img');
+      const vidEl = document.getElementById('modal-gal-vid');
+      const quickSend = document.getElementById('modal-gal-quick-send');
+
+      if (item.mediaType === 'video') {
+        imgEl.classList.add('is-hidden');
+        vidEl.classList.remove('is-hidden');
+        vidEl.src = objectUrl;
+        quickSend.classList.add('is-hidden');
+      } else {
+        vidEl.classList.add('is-hidden');
+        imgEl.classList.remove('is-hidden');
+        imgEl.src = objectUrl;
+        quickSend.classList.remove('is-hidden');
+      }
+      openModal('modal-gallery');
+    }
+
+    /* ---------------- INITIALIZATION & EVENT BINDINGS ---------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial Theme, Language, Default Prompt, Gallery Count
+      applyTheme(state.theme);
+      applyLanguage(state.lang);
+      document.getElementById('char-prompt-input').value = DEFAULT_CHAR_SWAP_PROMPT;
+      document.getElementById('settings-api-key').value = state.apiKey;
+      updateGalleryCount();
+      renderChat();
+      setupWmBrushEvents();
+      setupCompareSlider();
+
+      // Top Bar
+      document.getElementById('btn-open-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-api-status').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-lang-pill').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-home-logo').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('btn-top-gallery').addEventListener('click', () => navigateTo('gallery'));
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      // Back Buttons
+      document.querySelectorAll('.btn-back-home').forEach((btn) => {
+        btn.addEventListener('click', () => navigateTo('home'));
+      });
+
+      // Studio Cards
+      document.querySelectorAll('[data-open-studio]').forEach((card) => {
+        card.addEventListener('click', () => navigateTo(card.dataset.openStudio));
+      });
+
+      // Home Quick Bar
+      document.getElementById('btn-home-attach').addEventListener('click', () => {
+        document.getElementById('home-file-input').click();
+      });
+      document.getElementById('home-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const isVid = file.type.startsWith('video/');
+        const dataUrl = isVid ? URL.createObjectURL(file) : await fileToDataUrl(file);
+        state.homeAttach = { type: isVid ? 'video' : 'image', file, dataUrl, name: file.name };
+        document.getElementById('home-attach-name').textContent = file.name.slice(0, 22);
+        document.getElementById('home-attach-img').classList.toggle('is-hidden', isVid);
+        document.getElementById('home-attach-vid').classList.toggle('is-hidden', !isVid);
+        if (isVid) document.getElementById('home-attach-vid').src = dataUrl;
+        else document.getElementById('home-attach-img').src = dataUrl;
+        document.getElementById('home-attach-chip').classList.remove('is-hidden');
+      });
+      document.getElementById('btn-home-attach-clear').addEventListener('click', clearHomeAttach);
+      document.getElementById('btn-home-go').addEventListener('click', handleQuickGo);
+      document.getElementById('home-quick-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleQuickGo();
+      });
+
+      // Settings Modal
+      document.getElementById('btn-close-settings').addEventListener('click', () => closeModal('modal-settings'));
+      document.getElementById('btn-save-api-key').addEventListener('click', () => {
+        state.apiKey = document.getElementById('settings-api-key').value.trim();
+        localStorage.setItem('blupix_api_key', state.apiKey);
+        updateApiStatusUI();
+        showToast('API Key saved', 'success');
+      });
+      document.getElementById('btn-set-light').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('btn-set-dark').addEventListener('click', () => applyTheme('dark'));
+      document.querySelectorAll('#settings-lang-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.dataset.lang);
+          renderChat();
+        });
+      });
+
+      // Studio 1: Chat
+      document.getElementById('btn-chat-clear').addEventListener('click', () => {
+        state.chatHistory = [];
+        renderChat();
+        showToast('Chat cleared', 'info');
+      });
+      document.getElementById('btn-chat-attach').addEventListener('click', () => {
+        document.getElementById('chat-file-input').click();
+      });
+      document.getElementById('chat-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToDataUrl(file);
+        state.chatAttach = { dataUrl, mimeType: file.type || 'image/jpeg', name: file.name };
+        document.getElementById('chat-attach-img').src = dataUrl;
+        document.getElementById('chat-attach-name').textContent = file.name.slice(0, 20);
+        document.getElementById('chat-attach-chip').classList.remove('is-hidden');
+      });
+      document.getElementById('btn-chat-attach-clear').addEventListener('click', () => {
+        state.chatAttach = null;
+        document.getElementById('chat-attach-chip').classList.add('is-hidden');
+        document.getElementById('chat-file-input').value = '';
+      });
+      document.getElementById('btn-chat-send').addEventListener('click', sendChatMessage);
+      document.getElementById('chat-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendChatMessage();
+      });
+
+      // Studio 2: Character Swap Video
+      document.getElementById('char1-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToDataUrl(file);
+        state.char1 = { dataUrl, mimeType: file.type || 'image/jpeg' };
+        document.getElementById('char1-preview').src = dataUrl;
+        document.getElementById('char1-preview').classList.remove('is-hidden');
+        document.getElementById('char1-icon').classList.add('is-hidden');
+      });
+      document.getElementById('char2-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const dataUrl = await fileToDataUrl(file);
+        state.char2 = { dataUrl, mimeType: file.type || 'image/jpeg' };
+        document.getElementById('char2-preview').src = dataUrl;
+        document.getElementById('char2-preview').classList.remove('is-hidden');
+        document.getElementById('char2-icon').classList.add('is-hidden');
+      });
+      document.getElementById('char-video-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const pv = document.getElementById('char-video-preview');
+        pv.src = url;
+        pv.classList.remove('is-hidden');
+        document.getElementById('char-video-icon').classList.add('is-hidden');
+        pv.onloadedmetadata = () => {
+          state.charVideo = { file, url, duration: pv.duration, width: pv.videoWidth, height: pv.videoHeight };
+          document.getElementById('char-video-meta').textContent = `${pv.videoWidth}x${pv.videoHeight} | ${pv.duration.toFixed(1)}s`;
+          const trimBox = document.getElementById('char-trim-controls');
+          if (pv.duration > 15) {
+            trimBox.classList.remove('is-hidden');
+            const startSl = document.getElementById('char-start-slider');
+            startSl.max = Math.max(0, (pv.duration - 2).toFixed(1));
+            startSl.value = 0;
+            document.getElementById('char-start-val').textContent = '0.0s';
+            document.getElementById('char-dur-slider').value = 15;
+            document.getElementById('char-dur-val').textContent = '15.0s';
+          } else {
+            trimBox.classList.add('is-hidden');
+          }
+        };
+      });
+      document.getElementById('char-start-slider').addEventListener('input', (e) => {
+        document.getElementById('char-start-val').textContent = `${parseFloat(e.target.value).toFixed(1)}s`;
+      });
+      document.getElementById('char-dur-slider').addEventListener('input', (e) => {
+        document.getElementById('char-dur-val').textContent = `${parseFloat(e.target.value).toFixed(1)}s`;
+      });
+      document.querySelectorAll('#char-smoothness-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.charFps = parseFloat(btn.dataset.fps);
+          document.querySelectorAll('#char-smoothness-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.getElementById('btn-copy-char-prompt').addEventListener('click', () => {
+        const ta = document.getElementById('char-prompt-input');
+        ta.select();
+        document.execCommand('copy');
+        showToast('Prompt copied', 'success');
+      });
+      document.getElementById('btn-char-generate').addEventListener('click', runCharacterSwap);
+      document.getElementById('btn-char-cancel').addEventListener('click', () => { state.charCancel = true; });
+      document.getElementById('btn-char-save').addEventListener('click', async () => {
+        if (!state.charResultBlob) return;
+        await saveToGalleryDB({ category: 'video', mediaType: 'video', blob: state.charResultBlob, title: 'Character Swap Video' });
+        showToast('Saved to My Creations', 'success');
+      });
+      document.getElementById('btn-char-download').addEventListener('click', () => {
+        if (state.charResultBlob) downloadBlob(state.charResultBlob, `blupix-charswap-${Date.now()}.webm`);
+      });
+      document.getElementById('btn-char-share').addEventListener('click', () => {
+        if (state.charResultBlob) shareBlob(state.charResultBlob, `blupix-charswap.webm`, 'Blupix Character Swap');
+      });
+
+      // Studio 3: Text to Image
+      document.getElementById('t2i-ref-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (file) await setT2IRefFromFile(file);
+      });
+      document.getElementById('btn-t2i-clear-ref').addEventListener('click', () => {
+        state.t2iRef = null;
+        document.getElementById('t2i-ref-input').value = '';
+        document.getElementById('t2i-ref-preview').classList.add('is-hidden');
+        document.getElementById('t2i-ref-icon').classList.remove('is-hidden');
+        document.getElementById('btn-t2i-clear-ref').classList.add('is-hidden');
+        document.getElementById('t2i-orig-size').textContent = '';
+      });
+      document.querySelectorAll('#t2i-style-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.t2iStyle = btn.dataset.style;
+          document.querySelectorAll('#t2i-style-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.querySelectorAll('#t2i-ratio-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.t2iRatio = btn.dataset.ratio;
+          document.querySelectorAll('#t2i-ratio-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.getElementById('btn-t2i-generate').addEventListener('click', runTextToImage);
+      document.getElementById('btn-t2i-save').addEventListener('click', async () => {
+        if (!state.t2iResultBlob) return;
+        await saveToGalleryDB({ category: 'ai_image', mediaType: 'image', blob: state.t2iResultBlob, title: 'Blupix AI Image' });
+        showToast('Saved to My Creations', 'success');
+      });
+      document.getElementById('btn-t2i-download').addEventListener('click', () => {
+        if (state.t2iResultBlob) downloadBlob(state.t2iResultBlob, `blupix-image-${Date.now()}.png`);
+      });
+      document.getElementById('btn-t2i-share').addEventListener('click', () => {
+        if (state.t2iResultBlob) shareBlob(state.t2iResultBlob, 'blupix-image.png', 'Blupix AI Image');
+      });
+
+      // Studio 4: Watermark & Text Remover
+      document.getElementById('wm-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = await fileToDataUrl(file);
+        await loadWatermarkImage(url, file);
+      });
+      document.querySelectorAll('#wm-mode-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.wmMode = btn.dataset.mode;
+          document.querySelectorAll('#wm-mode-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('wm-brush-tools').classList.toggle('is-hidden', state.wmMode !== 'brush');
+        });
+      });
+      document.getElementById('wm-brush-slider').addEventListener('input', (e) => {
+        document.getElementById('wm-brush-val').textContent = `${e.target.value}px`;
+      });
+      document.getElementById('btn-wm-undo').addEventListener('click', () => {
+        state.wmStrokes.pop();
+        redrawWmMask();
+      });
+      document.getElementById('btn-wm-clear-brush').addEventListener('click', () => {
+        state.wmStrokes = [];
+        redrawWmMask();
+      });
+      document.getElementById('btn-wm-clean').addEventListener('click', runWatermarkClean);
+      document.getElementById('btn-wm-clean-again').addEventListener('click', async () => {
+        if (!state.wmResultDataUrl) return;
+        await loadWatermarkImage(state.wmResultDataUrl);
+        runWatermarkClean();
+      });
+      document.getElementById('btn-wm-save').addEventListener('click', async () => {
+        if (!state.wmResultBlob) return;
+        await saveToGalleryDB({ category: 'cleaned', mediaType: 'image', blob: state.wmResultBlob, title: 'Cleaned Photo' });
+        showToast('Saved to My Creations', 'success');
+      });
+      document.getElementById('btn-wm-download').addEventListener('click', () => {
+        if (state.wmResultBlob) downloadBlob(state.wmResultBlob, `blupix-cleaned-${Date.now()}.png`);
+      });
+      document.getElementById('btn-wm-share').addEventListener('click', () => {
+        if (state.wmResultBlob) shareBlob(state.wmResultBlob, 'blupix-cleaned.png', 'Blupix Cleaned Photo');
+      });
+
+      // Studio 5: Image to Video
+      document.getElementById('i2v-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = await fileToDataUrl(file);
+        await loadI2VImage(url, file);
+      });
+      document.querySelectorAll('#i2v-motion-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.i2vMotion = btn.dataset.motion;
+          document.querySelectorAll('#i2v-motion-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      document.getElementById('i2v-dur-slider').addEventListener('input', (e) => {
+        document.getElementById('i2v-dur-val').textContent = `${e.target.value}s`;
+      });
+      document.getElementById('btn-i2v-export').addEventListener('click', exportI2VWebM);
+      document.getElementById('btn-i2v-save').addEventListener('click', async () => {
+        if (!state.i2vResultBlob) return;
+        await saveToGalleryDB({ category: 'video', mediaType: 'video', blob: state.i2vResultBlob, title: 'Image to Video' });
+        showToast('Saved to My Creations', 'success');
+      });
+      document.getElementById('btn-i2v-download').addEventListener('click', () => {
+        if (state.i2vResultBlob) downloadBlob(state.i2vResultBlob, `blupix-motion-${Date.now()}.webm`);
+      });
+      document.getElementById('btn-i2v-share').addEventListener('click', () => {
+        if (state.i2vResultBlob) shareBlob(state.i2vResultBlob, 'blupix-motion.webm', 'Blupix Motion Video');
+      });
+
+      // Studio 6: Video to Video Remix
+      document.getElementById('v2v-file-input').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) loadV2VVideoFile(file);
+      });
+      document.querySelectorAll('#v2v-preset-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.v2vPreset = btn.dataset.preset;
+          document.querySelectorAll('#v2v-preset-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      ['v2v-bright', 'v2v-contrast', 'v2v-sat'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          document.getElementById(`${id}-val`).textContent = `${e.target.value}%`;
+        });
+      });
+      document.getElementById('btn-v2v-export').addEventListener('click', exportV2VRemix);
+      document.getElementById('btn-v2v-restyle').addEventListener('click', restyleV2VFrame);
+      document.getElementById('btn-v2v-save').addEventListener('click', async () => {
+        if (!state.v2vResultBlob) return;
+        const isVid = state.v2vResultType === 'video';
+        await saveToGalleryDB({ category: isVid ? 'video' : 'ai_image', mediaType: isVid ? 'video' : 'image', blob: state.v2vResultBlob, title: 'Blupix Remix' });
+        showToast('Saved to My Creations', 'success');
+      });
+      document.getElementById('btn-v2v-download').addEventListener('click', () => {
+        if (!state.v2vResultBlob) return;
+        const ext = state.v2vResultType === 'video' ? 'webm' : 'png';
+        downloadBlob(state.v2vResultBlob, `blupix-remix-${Date.now()}.${ext}`);
+      });
+      document.getElementById('btn-v2v-share').addEventListener('click', () => {
+        if (!state.v2vResultBlob) return;
+        const ext = state.v2vResultType === 'video' ? 'webm' : 'png';
+        shareBlob(state.v2vResultBlob, `blupix-remix.${ext}`, 'Blupix Remix');
+      });
+
+      // Studio 7: Gallery
+      document.querySelectorAll('#gallery-filter-group .choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.galleryFilter = btn.dataset.cat;
+          document.querySelectorAll('#gallery-filter-group .choice-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          renderGallery();
+        });
+      });
+      document.getElementById('gallery-upload-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const isVid = file.type.startsWith('video/');
+        await saveToGalleryDB({
+          category: isVid ? 'video' : 'my_photo',
+          mediaType: isVid ? 'video' : 'image',
+          blob: file,
+          title: file.name || 'Uploaded Media'
+        });
+        showToast('Added to My Creations', 'success');
+        renderGallery();
+      });
+      document.getElementById('btn-close-gal-modal').addEventListener('click', () => closeModal('modal-gallery'));
+      document.getElementById('btn-gal-download').addEventListener('click', () => {
+        if (!state.activeGalleryItem) return;
+        const { item } = state.activeGalleryItem;
+        const ext = item.mediaType === 'video' ? 'webm' : 'png';
+        downloadBlob(item.blob, `${item.id}.${ext}`);
+      });
+      document.getElementById('btn-gal-share').addEventListener('click', () => {
+        if (!state.activeGalleryItem) return;
+        const { item } = state.activeGalleryItem;
+        const ext = item.mediaType === 'video' ? 'webm' : 'png';
+        shareBlob(item.blob, `${item.id}.${ext}`, item.title);
+      });
+      document.getElementById('btn-gal-delete').addEventListener('click', async () => {
+        if (!state.activeGalleryItem) return;
+        await deleteGalleryDB(state.activeGalleryItem.item.id);
+        closeModal('modal-gallery');
+        updateGalleryCount();
+        renderGallery();
+        showToast('Deleted from gallery', 'info');
+      });
+      document.getElementById('btn-gal-to-t2i').addEventListener('click', async () => {
+        if (!state.activeGalleryItem) return;
+        const file = new File([state.activeGalleryItem.item.blob], 'gallery.png', { type: state.activeGalleryItem.item.blob.type || 'image/png' });
+        closeModal('modal-gallery');
+        navigateTo('txt2img');
+        await setT2IRefFromFile(file);
+      });
+      document.getElementById('btn-gal-to-wm').addEventListener('click', async () => {
+        if (!state.activeGalleryItem) return;
+        const url = await fileToDataUrl(state.activeGalleryItem.item.blob);
+        closeModal('modal-gallery');
+        navigateTo('watermark');
+        await loadWatermarkImage(url);
+      });
+      document.getElementById('btn-gal-to-i2v').addEventListener('click', async () => {
+        if (!state.activeGalleryItem) return;
+        const url = await fileToDataUrl(state.activeGalleryItem.item.blob);
+        closeModal('modal-gallery');
+        navigateTo('img2vid');
+        await loadI2VImage(url);
+      });
+    });
+  </script>
+</body>
+</html>
